@@ -1,5 +1,7 @@
 # Provenance data
 
+Evaluasi utama manuskrip revisi ronde 2 memakai 92.160 baris dari rekaman asli sekitar empat hari. Replay berisi 22 salinan dengan payload yang sama dan timestamp yang digeser. Rentang kalender replay sekitar 89,09 hari berasal dari penggeseran itu. Artefak eksperimen di `results/` serta tag `experiment-v1.0` dan `experiment-v1.0-evidence` berasal dari replay. Lihat [akses data dan batas verifikasi](reproducibility.md).
+
 ## Rantai provenance yang digunakan
 
 ```text
@@ -12,7 +14,8 @@ Physical Room
   → CSV Export
   → UTC Normalization
   → Validation
-  → Canonical Twin State
+  ├─→ Transformasi dan pemeriksaan Canonical Twin State
+  └─→ Agregasi satu menit untuk forecasting
 ```
 
 | Tahap | Data atau proses | Status bukti |
@@ -23,8 +26,8 @@ Physical Room
 | Gateway | Gateway menggabungkan state sensor terbaru dan snapshot kamera terbaru | Diverifikasi dari perilaku kode |
 | Azure / Cloud | Pesan dikirim ke layanan cloud/Azure | Diverifikasi dari implementasi |
 | Historical Storage | Record gabungan disimpan sebagai histori | Struktur field sesuai ekspor CSV |
-| CSV Export | Delapan kolom diekspor ke `sensor_data.csv` | Diverifikasi langsung dari file |
-| UTC Normalization | Timestamp naive diinterpretasikan sebagai UTC tanpa perubahan clock value | Dijalankan oleh pipeline Tahap 2 berdasarkan provenance sistem |
+| CSV Export | Delapan kolom pada CSV historis menjadi sumber kedua cabang. File input eksperimen beku `sensor_data.csv` memuat replay. | Skema diperiksa dari file. Query ekspor tidak tersedia. |
+| UTC Normalization | Timestamp tanpa zona waktu diinterpretasikan sebagai UTC tanpa menggeser jam | Asumsi yang didokumentasikan dalam konfigurasi sistem. CSV tidak menyediakan acuan jam independen. |
 | Validation | Schema, tipe, missing, duplikasi, gap, range, dan outlier diperiksa | Dijalankan dan diuji di repository ini |
 | Canonical Twin State | Raw record dipetakan ke struktur canonical versi penelitian | Diimplementasikan di `src/twin_state/canonical.py` |
 
@@ -34,9 +37,11 @@ Physical Room
 | --- | --- | --- |
 | Temperature dan humidity | Field `suhu` dan `kelembaban` dari ESP32 | Disimpan pada record sensor/gateway |
 | Voltage, current, dan power | Field `tegangan`, `arus`, dan `daya` dari ESP32 | Disimpan pada record sensor/gateway |
-| Occupancy | `jumlahOrang` atau `people_count` dari layanan YOLO Raspberry Pi | Dapat disimpan terpisah atau sebagai snapshot terbaru pada gateway |
+| Occupancy | `jumlahOrang` atau `people_count` dari implementasi penghitung okupansi Raspberry Pi | Dapat disimpan terpisah atau sebagai snapshot terbaru pada gateway. Versi detector yang berjalan selama perekaman belum terverifikasi. |
 | Device identity | ID perangkat/gateway | CSV berisi satu ID gateway |
 | Waktu | Timestamp perangkat/gateway | CSV hanya mempertahankan satu timestamp gabungan |
+
+Kolom `Daya (W)` diperlakukan sebagai proxy daya satu outlet. Implementasi ESP32 yang diperiksa menghitungnya dari tegangan dikalikan arus tanpa koreksi faktor daya. Versi firmware yang digunakan saat perekaman belum terverifikasi. Analisis mempertahankan skala numerik kolom tersebut.
 
 ## Perilaku penggabungan occupancy
 
@@ -69,13 +74,12 @@ Repository ini tidak mengklaim latency end-to-end, sinkronisasi sensor secara si
 Tahap 6 tidak menambahkan sumber pengukuran baru. Lineage evaluasinya adalah:
 
 ```text
-Canonical telemetry fields
-  + state satu menit pada waktu t
-  + prediksi treatment occupancy-aware untuk t+30 menit
+State satu menit pada waktu t (proxy daya, okupansi, suhu, kelembapan)
+  + prediksi held-out treatment occupancy-aware untuk t+30 menit
   → alignment one-to-one berdasarkan timestamp_utc
   → forecast_delta_w = forecast_power_30m_w - current_power_w
   → rule engine dari configs/decision_support.yaml
   → recommendation trace dan consistency checks
 ```
 
-`device_id` diambil dari ringkasan satu perangkat Tahap 2. `room_id` tetap `unresolved` sesuai konfigurasi Canonical Twin State dan tidak diganti dengan identitas buatan. Prediksi berasal dari `occupancy_multivariate_ridge` Tahap 4; model tersebut tidak dilatih ulang oleh pipeline Tahap 6.
+`device_id` diambil dari ringkasan eksplorasi data. `room_id` tetap `unresolved` sesuai konfigurasi eksperimen. Prediksi berasal dari `occupancy_multivariate_ridge` Tahap 4. Evaluator aturan membaca prediksi tersimpan dan state satu menit tanpa melatih ulang model atau membaca objek canonical yang diserialisasi.

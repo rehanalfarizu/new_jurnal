@@ -1,6 +1,6 @@
-# Ringkasan eksperimen terverifikasi
+# Ringkasan eksperimen replay yang dibekukan
 
-Dokumen ini adalah single source of verified experimental facts untuk repository penelitian. Seluruh angka berasal dari output aktual di `results/`; tidak ada hasil literatur, novelty claim, atau hasil eksperimen baru di dalam dokumen ini.
+Manuskrip revisi ronde 2 menempatkan rekaman asli empat hari sebagai evaluasi utama. Ringkasan historis ini menjelaskan hasil **replay** yang tersimpan di `results/` dan dibekukan pada `experiment-v1.0`. Tag `experiment-v1.0-evidence` menambahkan bukti verifikasi replay. Lihat [panduan verifikasi dan akses data](docs/reproducibility.md) untuk evaluasi utama.
 
 ## 1. Judul penelitian
 
@@ -32,7 +32,7 @@ Physical Room
 
 CSV hanya menyimpan satu timestamp gabungan. Timestamp independen untuk camera capture, sensor measurement, gateway arrival, dan cloud ingestion tidak tersedia. Occupancy harus ditafsirkan sebagai latest available camera snapshot; nearest-timestamp synchronization tidak dapat dibuktikan.
 
-- File sumber: `sensor_data.csv`
+- Input eksperimen replay: `sensor_data.csv`
 - SHA-256: `ca7831a188a191edbf82a673fac90dbb875b5095986ed07699c02530f2a02a0e`
 - Device ID: `RASPBERRY_PI_GATEWAY_001`
 - Jumlah gateway: 1
@@ -44,7 +44,7 @@ CSV hanya menyimpan satu timestamp gabungan. Timestamp independen untuk camera c
 - Jumlah kolom: **8**
 - Waktu awal: **2026-02-23T23:14:43.896301Z**
 - Waktu akhir: **2026-05-24T01:22:06.727676Z**
-- Durasi observasi: **7.697.242,831375 detik**
+- Rentang kalender replay: **7.697.242,831375 detik** (sekitar 89,09 hari)
 - Presisi timestamp sumber: mikrodetik
 - Timestamp naive: **2.027.520**, semuanya diinterpretasikan sebagai UTC tanpa mengubah clock value
 
@@ -236,12 +236,12 @@ Evaluasi ini tidak mempunyai data accept/reject manusia atau measured post-recom
 
 ## 15. Keterbatasan
 
-- Dataset hanya mencakup satu gateway, satu sistem, dan satu periode observasi.
+- Replay memuat 22 salinan dengan timestamp bergeser dari satu rekaman asli sekitar empat hari. Segmen sumber berulang di partisi kronologis.
 - Identitas fisik ruang tidak tersedia; `room_id` tetap `unresolved`.
 - Timestamp independen kamera, sensor, gateway, dan cloud tidak tersedia.
 - Occupancy menggunakan latest available camera snapshot dan belum mempunyai labeled accuracy benchmark.
 - Generalisasi lintas ruang, bangunan, perangkat, musim, atau kondisi operasional belum diuji.
-- Target adalah power dalam Watt, bukan energy dalam Wh.
+- Target adalah proxy daya dari satu outlet pada skala kolom CSV berlabel `Daya (W)`.
 - Bootstrap occupancy ablation menghasilkan confidence interval yang mencakup nol.
 - Threshold decision support belum mempunyai basis literatur atau validasi kenyamanan.
 - Tidak tersedia accept/reject recommendation, tindakan aktual, counterfactual energy, atau post-action outcome.

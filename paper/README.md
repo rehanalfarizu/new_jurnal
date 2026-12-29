@@ -1,89 +1,54 @@
-# Peta claim–evidence paper
+# Bahan naskah: gambar, tabel, dan peta bukti
 
-Dokumen JournalISI adalah template format, bukan sumber evidence. Prosa manuscript hanya boleh menggunakan output terverifikasi dari repository. Ringkasan angka terpusat tersedia pada [`results/README.md`](../results/README.md). Hasil replay yang ditarik tidak boleh dikutip; lihat [`withdrawn/`](../withdrawn/README.md).
+Folder ini berisi semua gambar dan tabel naskah revisi final JISI (ID 2027). Semuanya dibuat oleh [`scripts/make_paper_figures_tables.py`](../scripts/make_paper_figures_tables.py) dari isi [`results/`](../results/README.md). Tidak ada angka yang diketik tangan.
 
-## RQ1 — Canonical-state evidence
+Untuk mengedit naskah dengan Claude di Word, ikuti [`PANDUAN_CLAUDE_WORD.md`](PANDUAN_CLAUDE_WORD.md). File itu berisi angka final, caption, dan daftar periksa per poin editor.
 
-**Pertanyaan:** Bagaimana telemetry lingkungan, listrik, dan occupancy dapat diintegrasikan menjadi Canonical Twin State yang konsisten?
+Hasil replay yang sudah ditarik tidak boleh dikutip. Lihat [`withdrawn/`](../withdrawn/README.md).
 
-Evidence:
+## Cara membuat ulang
 
-- `docs/canonical_twin_state.md`
-- `docs/data_provenance.md`
-- `data/data_dictionary.csv`
-- `configs/experiment.yaml`
-- `results/full_recording/tables/canonical_field_mapping.csv`
-- `results/full_recording/tables/canonical_state_evaluation.csv`
-- `results/full_recording/tables/digital_twin_data_quality.csv`
-- `results/full_recording/metrics/canonical_state_evaluation_manifest.json`
+```bash
+MPLCONFIGDIR=$TMPDIR/mpl .venv/bin/python -m scripts.make_paper_figures_tables
+```
 
-Batas klaim: schema conformity tidak membuktikan physical-to-digital latency, occupancy staleness, atau exact camera-sensor synchronization.
+Langkah ini juga dijalankan di akhir [`scripts/run_primary_pipeline.sh`](../scripts/run_primary_pipeline.sh). Figure 1, Figure 6, Table 1 dan Table 2(b) membaca file privat (`data/source/` dan `results/*/processed/`), sehingga hanya bisa dibuat ulang dengan akses ke workbook. Gambar dan tabel lainnya hanya membaca file publik di `results/`.
 
-## RQ2 — Forecasting evidence
+## Gambar (`figures/`, PNG 300 dpi)
 
-**Pertanyaan:** Seberapa akurat framework memprediksi power 30 menit ke depan?
+| Naskah | File | Isi | Sumber |
+| --- | --- | --- | --- |
+| Figure 1 | `fig1_recording_overview.png` | Rekaman lengkap: daya, suhu, kelembapan, occupancy; periode kamera mati diarsir | `processed/modeling_1min.csv` (privat) |
+| Figure 2 | `fig2_workflow.png` | Alur metode, termasuk langkah persiapan data 1–2 (hitam putih) | teks di skrip |
+| Figure 3 | `fig3_observed_vs_predicted.png` | Observasi vs prediksi pada data uji: (a) rekaman penuh, (b) periode kamera aktif | `metrics/test_predictions.csv` |
+| Figure 4 | `fig4_residuals.png` | Residual per model | `metrics/test_predictions.csv` |
+| Figure 5 | `fig5_ridge_vs_persistence.png` | Selisih MAE Ridge − persistence, 95% CI, blok 30/60/120 | `metrics/bootstrap_persistence_comparison.csv` |
+| Figure 6 | `fig6_occupancy_by_split.png` | Occupancy per split: alasan ablation tidak dapat diuji | `processed/modeling_1min.csv` (privat), `tables/temporal_split.csv` |
+| Figure 7 | `fig7_rule_frequency.png` | Frekuensi rule pada data uji | `tables/decision_support_rule_summary.csv` |
+| Figure 8 (a) | `fig8a_outcomes_by_occupancy.png` | Hasil rule per jumlah orang | `tables/decision_support_scenarios.csv` |
+| Figure 8 (b) | `fig8b_forecast_delta_by_rule.png` | Perubahan forecast per rule (boxplot dengan median) | `tables/decision_support_scenarios.csv` |
 
-Evidence:
+## Tabel (`tables/`, CSV dan [`tables.md`](tables/tables.md))
 
-- `configs/experiment.yaml`
-- `configs/features.yaml`
-- `results/full_recording/tables/modeling_dataset_summary.csv`
-- `results/full_recording/tables/sample_exclusion_summary.csv`
-- `results/full_recording/tables/temporal_split.csv`
-- `results/full_recording/tables/feature_definition.csv`
-- `results/full_recording/tables/baseline_model_comparison.csv`
-- `results/full_recording/metrics/forecast_metrics.csv`
-- `results/full_recording/metrics/test_predictions.csv`
-- `results/full_recording/metrics/forecast_run_manifest.json`
-- `results/full_recording/figures/forecast_actual_vs_predicted.png`
-- `results/full_recording/figures/forecast_error_distribution.png`
+| Naskah | File | Isi |
+| --- | --- | --- |
+| Table 1 (a) | `table1a_dataset.csv` | Karakteristik rekaman, SHA-256 workbook |
+| Table 1 (b) | `table1b_variables.csv` | Statistik deskriptif per kolom |
+| Table 2 (a) | `table2a_preparation.csv` | Langkah persiapan: aturan, alasan, jumlah record |
+| Table 2 (b) | `table2b_first_rows.csv` | Lima baris pertama workbook, apa adanya |
+| Table 3 | `table3_split.csv` | Split kronologis, kedua analisis |
+| Table 4 | `table4_canonical.csv` | Evaluasi canonical twin state |
+| Table 5 | `table5_forecasting.csv` | MAE, RMSE, R², dan ΔMAE vs persistence dengan 95% CI |
+| Table 6 | `table6_decision_support.csv` | Frekuensi rule, kedua analisis |
 
-Batas klaim: metrik held-out berlaku untuk dataset dan periode observasi ini; target adalah power dalam Watt, bukan energy saving.
+## Peta klaim dan bukti
 
-## RQ3 — Occupancy-ablation evidence
+| Klaim di naskah | Bukti | Batas klaim |
+| --- | --- | --- |
+| Data primer adalah workbook asli yang tidak diubah | `results/full_recording/metrics/workbook_conversion_audit.json`, [`docs/data_preparation.md`](../docs/data_preparation.md) | 0 nilai diubah; occupancy hanya dikosongkan untuk analisis periode kamera aktif |
+| Canonical twin state konsisten | `results/full_recording/tables/canonical_state_evaluation.csv`, `metrics/canonical_state_evaluation_manifest.json` | Tidak membuktikan latensi fisik-ke-digital atau sinkronisasi kamera-sensor |
+| Persistence adalah baseline terkuat | `metrics/forecast_metrics.csv`, `metrics/bootstrap_persistence_comparison.csv` | Rekaman penuh: semua interval di atas nol. Periode kamera aktif: semua interval mencakup nol |
+| Kontribusi occupancy terhadap forecasting tidak dapat diuji | `metrics/occupancy_ablation_metrics.csv`, `tables/occupancy_level_error.csv`, Figure 6 | Occupancy konstan di data latih (0 di rekaman penuh, 3 di periode kamera aktif), sehingga treatment = control |
+| Occupancy dipakai dalam decision support | `tables/decision_support_rule_summary.csv`, `metrics/decision_support_manifest.json` | Belum ada umpan balik pengguna, outcome setelah rekomendasi, atau threshold kenyamanan tervalidasi |
 
-**Pertanyaan:** Apakah occupancy memberikan incremental predictive value untuk forecasting power 30 menit ke depan?
-
-Evidence:
-
-- `results/full_recording/tables/occupancy_ablation_feature_definition.csv`
-- `results/full_recording/tables/fair_ablation_check.csv`
-- `results/full_recording/tables/occupancy_ablation_comparison.csv`
-- `results/full_recording/tables/occupancy_level_error.csv`
-- `results/full_recording/metrics/occupancy_ablation_metrics.csv`
-- `results/full_recording/metrics/occupancy_ablation_bootstrap.csv`
-- `results/full_recording/metrics/occupancy_ablation_test_predictions.csv`
-- `results/full_recording/metrics/occupancy_ablation_manifest.json`
-- `results/full_recording/figures/occupancy_ablation_comparison.png`
-- `results/full_recording/figures/occupancy_level_error.png`
-
-Batas klaim: treatment mempunyai point estimate test yang lebih baik, tetapi bootstrap confidence interval untuk MAE improvement mencakup nol dan tidak mendukung klaim efek kausal.
-
-## RQ4 — Decision-support evidence
-
-**Pertanyaan:** Bagaimana current Twin State, occupancy, dan forecast diterjemahkan menjadi recommendation yang transparan?
-
-Evidence:
-
-- `configs/decision_support.yaml`
-- `results/full_recording/tables/decision_support_scenarios.csv`
-- `results/full_recording/tables/decision_support_rule_summary.csv`
-- `results/full_recording/tables/decision_support_consistency.csv`
-- `results/full_recording/metrics/decision_support_manifest.json`
-- `results/full_recording/figures/decision_support_rule_frequency.png`
-- `results/full_recording/figures/decision_support_occupancy_distribution.png`
-- `results/full_recording/figures/decision_support_forecast_delta.png`
-
-Batas klaim: belum tersedia accept/reject manusia, post-recommendation outcome, causal evaluation, validated comfort threshold, atau autonomous control.
-
-## Pemetaan bagian manuscript
-
-| Bagian manuscript | Evidence repository |
-| --- | --- |
-| Introduction | Research questions dan literature review yang dikelola terpisah; tidak ada novelty claim dari repository |
-| Methods | Architecture, provenance, canonical state, preprocessing, feature configuration, target, temporal split, model, dan metrik |
-| Results | Tabel dan manifest resmi yang dipetakan ke RQ1–RQ4 di atas |
-| Discussion | Keterbatasan teknis serta perbandingan literatur yang dilakukan terpisah |
-| Conclusion | Hanya kesimpulan yang didukung held-out results dan limitation terdokumentasi |
-
-Gunakan `paper/figures/` dan `paper/tables/` hanya untuk salinan terpilih atau link yang berasal dari `results/full_recording/`. Jangan mengetik ulang angka ilmiah secara manual ke manuscript.
+Semua path di atas relatif terhadap `results/full_recording/` kecuali disebut lain. File yang sama ada juga di `results/camera_active_period/`.

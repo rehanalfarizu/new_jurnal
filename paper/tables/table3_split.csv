@@ -1,0 +1,7 @@
+Analysis,Split,Start (UTC),End (UTC),Minute bins,Usable samples
+Full recording,train,19 May 17:10,22 May 13:12,4083,3932
+Full recording,validation,22 May 13:13,23 May 03:46,874,701
+Full recording,test,23 May 03:47,23 May 18:22,876,784
+Camera-active period,train,22 May 17:11,23 May 10:48,1058,964
+Camera-active period,validation,23 May 10:49,23 May 14:34,226,196
+Camera-active period,test,23 May 14:35,23 May 18:22,228,136

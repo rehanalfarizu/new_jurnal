@@ -1,0 +1,9 @@
+Characteristic,Value
+Source,"Azure export workbook, one gateway (RASPBERRY_PI_GATEWAY_001), one monitored outlet"
+Workbook SHA-256,dd8b5028eda7bca0265da4ada881e1ed1f1ec84afb6b6f0a33cd82f9984f4d29
+Records × columns,"92,160 × 8"
+Period (UTC),2026-05-19 17:10 to 2026-05-23 18:22
+Duration,4.05 days
+Median sampling interval,3.53 s
+Gaps > 60 s,8 (longest 29.1 min)
+Camera running from,"2026-05-22 17:11:19 UTC (24,809 records)"

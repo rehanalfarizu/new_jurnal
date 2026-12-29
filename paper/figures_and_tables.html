@@ -1,0 +1,481 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Figures and tables</title><style>
+body{font-family:Arial,sans-serif;max-width:960px;margin:24px auto;color:#191919}
+table{border-collapse:collapse;margin:8px 0 28px;font-size:13px}
+th,td{border:1px solid #bbb;padding:4px 8px;text-align:left}th{background:#f2f2f2}
+img{max-width:100%;border:1px solid #eee;margin:6px 0 28px}</style></head><body>
+<h1>Manuscript figures and tables</h1><p>Generated from results/. Copy tables into Word; insert figures from paper/figures/ (300 dpi PNG).</p>
+<h2>fig1_recording_overview</h2><img src='figures/fig1_recording_overview.png'>
+<h2>fig2_workflow</h2><img src='figures/fig2_workflow.png'>
+<h2>fig3_observed_vs_predicted</h2><img src='figures/fig3_observed_vs_predicted.png'>
+<h2>fig4_residuals</h2><img src='figures/fig4_residuals.png'>
+<h2>fig5_ridge_vs_persistence</h2><img src='figures/fig5_ridge_vs_persistence.png'>
+<h2>fig6_occupancy_by_split</h2><img src='figures/fig6_occupancy_by_split.png'>
+<h2>fig7_rule_frequency</h2><img src='figures/fig7_rule_frequency.png'>
+<h2>fig8a_outcomes_by_occupancy</h2><img src='figures/fig8a_outcomes_by_occupancy.png'>
+<h2>fig8b_forecast_delta_by_rule</h2><img src='figures/fig8b_forecast_delta_by_rule.png'>
+<h2>table1a_dataset</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Characteristic</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Source</td>
+      <td>Azure export workbook, one gateway (RASPBERRY_PI_GATEWAY_001), one monitored outlet</td>
+    </tr>
+    <tr>
+      <td>Workbook SHA-256</td>
+      <td>dd8b5028eda7bca0265da4ada881e1ed1f1ec84afb6b6f0a33cd82f9984f4d29</td>
+    </tr>
+    <tr>
+      <td>Records × columns</td>
+      <td>92,160 × 8</td>
+    </tr>
+    <tr>
+      <td>Period (UTC)</td>
+      <td>2026-05-19 17:10 to 2026-05-23 18:22</td>
+    </tr>
+    <tr>
+      <td>Duration</td>
+      <td>4.05 days</td>
+    </tr>
+    <tr>
+      <td>Median sampling interval</td>
+      <td>3.53 s</td>
+    </tr>
+    <tr>
+      <td>Gaps &gt; 60 s</td>
+      <td>8 (longest 29.1 min)</td>
+    </tr>
+    <tr>
+      <td>Camera running from</td>
+      <td>2026-05-22 17:11:19 UTC (24,809 records)</td>
+    </tr>
+  </tbody>
+</table>
+<h2>table1b_variables</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Field</th>
+      <th>Unit</th>
+      <th>Count</th>
+      <th>Empty</th>
+      <th>Mean</th>
+      <th>SD</th>
+      <th>Min</th>
+      <th>Median</th>
+      <th>Max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Suhu (C)</td>
+      <td>°C</td>
+      <td>92160</td>
+      <td>0</td>
+      <td>30.19</td>
+      <td>1.85</td>
+      <td>0</td>
+      <td>30.50</td>
+      <td>33.9</td>
+    </tr>
+    <tr>
+      <td>Kelembaban (%)</td>
+      <td>%</td>
+      <td>92160</td>
+      <td>0</td>
+      <td>66.62</td>
+      <td>8.46</td>
+      <td>0</td>
+      <td>69.00</td>
+      <td>82.0</td>
+    </tr>
+    <tr>
+      <td>Tegangan (V)</td>
+      <td>V</td>
+      <td>92160</td>
+      <td>0</td>
+      <td>220.10</td>
+      <td>39.71</td>
+      <td>0</td>
+      <td>227.10</td>
+      <td>250.9</td>
+    </tr>
+    <tr>
+      <td>Arus (A)</td>
+      <td>A</td>
+      <td>92160</td>
+      <td>0</td>
+      <td>0.16</td>
+      <td>0.02</td>
+      <td>0</td>
+      <td>0.16</td>
+      <td>2.2</td>
+    </tr>
+    <tr>
+      <td>Daya (W)</td>
+      <td>W</td>
+      <td>92160</td>
+      <td>0</td>
+      <td>35.67</td>
+      <td>6.98</td>
+      <td>0</td>
+      <td>36.50</td>
+      <td>484.0</td>
+    </tr>
+    <tr>
+      <td>Jumlah Orang (all rows, 0 while camera off)</td>
+      <td>orang</td>
+      <td>92158</td>
+      <td>2</td>
+      <td>0.88</td>
+      <td>1.49</td>
+      <td>0</td>
+      <td>0.00</td>
+      <td>5.0</td>
+    </tr>
+    <tr>
+      <td>Jumlah Orang (camera running)</td>
+      <td>orang</td>
+      <td>24809</td>
+      <td>0</td>
+      <td>3.26</td>
+      <td>0.67</td>
+      <td>1</td>
+      <td>3.00</td>
+      <td>5.0</td>
+    </tr>
+  </tbody>
+</table>
+<h2>table2a_preparation</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Step</th>
+      <th>Rule</th>
+      <th>Reason</th>
+      <th>Records affected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. Workbook → CSV</td>
+      <td>Copy every cell's text verbatim; empty cells stay empty</td>
+      <td>Pipeline reads CSV</td>
+      <td>0 values changed (92,160 rows in and out)</td>
+    </tr>
+    <tr>
+      <td>2. Camera mask</td>
+      <td>Rows recorded before the first non-zero occupancy reading are treated as camera-inactive.</td>
+      <td>Camera not running; cloud ingestion stored absent camera data as 0.</td>
+      <td>67,351 occupancy values set to missing (67,349 zeros, 2 empty); 0 generated</td>
+    </tr>
+    <tr>
+      <td>Zero electrical values</td>
+      <td>Kept as recorded</td>
+      <td>Firmware sets power to 0 below 0.1 A or when a sensor is disconnected</td>
+      <td>2,812 zero power values unchanged</td>
+    </tr>
+  </tbody>
+</table>
+<h2>table2b_first_rows</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Timestamp</th>
+      <th>DeviceID</th>
+      <th>Suhu (C)</th>
+      <th>Kelembaban (%)</th>
+      <th>Tegangan (V)</th>
+      <th>Arus (A)</th>
+      <th>Daya (W)</th>
+      <th>Jumlah Orang</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-05-19T17:10:55.4184785Z</td>
+      <td>RASPBERRY_PI_GATEWAY_001</td>
+      <td>27.5</td>
+      <td>65</td>
+      <td>220</td>
+      <td>2.2</td>
+      <td>484</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>2026-05-19T17:40:02.5800711Z</td>
+      <td>RASPBERRY_PI_GATEWAY_001</td>
+      <td>29.8</td>
+      <td>82</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>2026-05-19T17:40:40.3170556Z</td>
+      <td>RASPBERRY_PI_GATEWAY_001</td>
+      <td>29.7</td>
+      <td>81</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2026-05-19T17:40:44.2736541Z</td>
+      <td>RASPBERRY_PI_GATEWAY_001</td>
+      <td>29.2</td>
+      <td>81</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2026-05-19T17:40:48.1902724Z</td>
+      <td>RASPBERRY_PI_GATEWAY_001</td>
+      <td>29.7</td>
+      <td>81</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<h2>table3_split</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Analysis</th>
+      <th>Split</th>
+      <th>Start (UTC)</th>
+      <th>End (UTC)</th>
+      <th>Minute bins</th>
+      <th>Usable samples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Full recording</td>
+      <td>train</td>
+      <td>19 May 17:10</td>
+      <td>22 May 13:12</td>
+      <td>4083</td>
+      <td>3932</td>
+    </tr>
+    <tr>
+      <td>Full recording</td>
+      <td>validation</td>
+      <td>22 May 13:13</td>
+      <td>23 May 03:46</td>
+      <td>874</td>
+      <td>701</td>
+    </tr>
+    <tr>
+      <td>Full recording</td>
+      <td>test</td>
+      <td>23 May 03:47</td>
+      <td>23 May 18:22</td>
+      <td>876</td>
+      <td>784</td>
+    </tr>
+    <tr>
+      <td>Camera-active period</td>
+      <td>train</td>
+      <td>22 May 17:11</td>
+      <td>23 May 10:48</td>
+      <td>1058</td>
+      <td>964</td>
+    </tr>
+    <tr>
+      <td>Camera-active period</td>
+      <td>validation</td>
+      <td>23 May 10:49</td>
+      <td>23 May 14:34</td>
+      <td>226</td>
+      <td>196</td>
+    </tr>
+    <tr>
+      <td>Camera-active period</td>
+      <td>test</td>
+      <td>23 May 14:35</td>
+      <td>23 May 18:22</td>
+      <td>228</td>
+      <td>136</td>
+    </tr>
+  </tbody>
+</table>
+<h2>table4_canonical</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Check</th>
+      <th>Result</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Successful transformations</td>
+      <td>92,160 / 92,160</td>
+      <td>pass</td>
+    </tr>
+    <tr>
+      <td>Schema-conforming records</td>
+      <td>92,160 / 92,160</td>
+      <td>pass</td>
+    </tr>
+    <tr>
+      <td>Valid timestamps</td>
+      <td>92,160 / 92,160</td>
+      <td>pass</td>
+    </tr>
+    <tr>
+      <td>Non-null telemetry cells</td>
+      <td>737,278 / 737,280</td>
+      <td>review</td>
+    </tr>
+    <tr>
+      <td>Records without any quality flag</td>
+      <td>92,158 / 92,160</td>
+      <td>review</td>
+    </tr>
+    <tr>
+      <td>Value-preservation mismatches</td>
+      <td>0 / 737,278</td>
+      <td>pass</td>
+    </tr>
+    <tr>
+      <td>Duplicate timestamp rows</td>
+      <td>0</td>
+      <td>pass</td>
+    </tr>
+    <tr>
+      <td>Determinism failures (re-checked records)</td>
+      <td>0 / 11</td>
+      <td>pass</td>
+    </tr>
+  </tbody>
+</table>
+<h2>table5_forecasting</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Analysis</th>
+      <th>Model</th>
+      <th>MAE (W)</th>
+      <th>RMSE (W)</th>
+      <th>R²</th>
+      <th>ΔMAE vs persistence (W) [95% CI, 30-min blocks]</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Full recording</td>
+      <td>Persistence</td>
+      <td>1.255</td>
+      <td>1.695</td>
+      <td>0.312</td>
+      <td>reference</td>
+    </tr>
+    <tr>
+      <td>Full recording</td>
+      <td>Ridge, power history only</td>
+      <td>2.555</td>
+      <td>2.997</td>
+      <td>-1.153</td>
+      <td>+1.300 [0.850, 1.902]</td>
+    </tr>
+    <tr>
+      <td>Full recording</td>
+      <td>Ridge, non-occupancy</td>
+      <td>1.955</td>
+      <td>2.399</td>
+      <td>-0.380</td>
+      <td>+0.700 [0.338, 1.162]</td>
+    </tr>
+    <tr>
+      <td>Full recording</td>
+      <td>Ridge, with occupancy</td>
+      <td>1.955</td>
+      <td>2.399</td>
+      <td>-0.380</td>
+      <td>+0.700 [0.338, 1.162]</td>
+    </tr>
+    <tr>
+      <td>Camera-active period</td>
+      <td>Persistence</td>
+      <td>0.958</td>
+      <td>1.227</td>
+      <td>0.176</td>
+      <td>reference</td>
+    </tr>
+    <tr>
+      <td>Camera-active period</td>
+      <td>Ridge, power history only</td>
+      <td>1.036</td>
+      <td>1.270</td>
+      <td>0.117</td>
+      <td>+0.078 [-0.569, 0.502]</td>
+    </tr>
+    <tr>
+      <td>Camera-active period</td>
+      <td>Ridge, non-occupancy</td>
+      <td>1.086</td>
+      <td>1.370</td>
+      <td>-0.027</td>
+      <td>+0.128 [-0.628, 0.649]</td>
+    </tr>
+    <tr>
+      <td>Camera-active period</td>
+      <td>Ridge, with occupancy</td>
+      <td>1.086</td>
+      <td>1.370</td>
+      <td>-0.027</td>
+      <td>+0.128 [-0.628, 0.649]</td>
+    </tr>
+  </tbody>
+</table>
+<h2>table6_decision_support</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Rule</th>
+      <th>Condition</th>
+      <th>Full recording (n=784)</th>
+      <th>Camera-active (n=136)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DS-RULE-000</td>
+      <td>Invalid or missing input</td>
+      <td>0 (0.0%)</td>
+      <td>0 (0.0%)</td>
+    </tr>
+    <tr>
+      <td>DS-RULE-001</td>
+      <td>Occupancy = 0 and current or forecast power &gt; 40 W</td>
+      <td>0 (0.0%)</td>
+      <td>0 (0.0%)</td>
+    </tr>
+    <tr>
+      <td>DS-RULE-002</td>
+      <td>Forecast − current power &gt; 2 W (uses the forecast)</td>
+      <td>0 (0.0%)</td>
+      <td>8 (5.9%)</td>
+    </tr>
+    <tr>
+      <td>DS-RULE-003</td>
+      <td>Occupancy &gt; 0 and temperature &gt; 32 °C or humidity &gt; 75%</td>
+      <td>304 (38.8%)</td>
+      <td>0 (0.0%)</td>
+    </tr>
+    <tr>
+      <td>DS-RULE-004</td>
+      <td>No other rule triggered (normal monitoring)</td>
+      <td>480 (61.2%)</td>
+      <td>128 (94.1%)</td>
+    </tr>
+  </tbody>
+</table>
+</body></html>

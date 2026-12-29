@@ -255,7 +255,6 @@ withdrawn/modified_block0/results/logs/
 
 # Manuscripts and internal revision notes stay local until publication.
 paper/*.docx
-paper/tables/*.csv
 revisi_final/
 
 # Local research configuration and credentials

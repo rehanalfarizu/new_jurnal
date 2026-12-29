@@ -74,4 +74,7 @@ run_stages "$D/sensor_data_workbook.csv" results/full_recording
 echo "[Camera-active period]"
 run_stages "$D/sensor_data_camera_window.csv" results/camera_active_period
 
+echo "[Paper] figures and tables"
+"$PY" -m scripts.make_paper_figures_tables > /dev/null
+
 echo "Done."

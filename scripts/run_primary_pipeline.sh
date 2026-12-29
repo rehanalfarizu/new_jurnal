@@ -63,6 +63,9 @@ run_stages() {
     --stage5-manifest "$M/canonical_state_evaluation_manifest.json" \
     --tables-dir "$T" --metrics-dir "$M" --figures-dir "$F" \
     > "$LOG/stage6_decision_support.json"
+
+  echo "  [Uncertainty] Ridge vs persistence, block bootstrap"
+  "$PY" -m scripts.bootstrap_persistence_comparison "$R" > "$LOG/bootstrap_persistence.txt"
 }
 
 echo "[Full recording]"

@@ -18,6 +18,7 @@ Every file here is written by [`scripts/run_primary_pipeline.sh`](../scripts/run
 | Canonical twin state | `tables/canonical_state_evaluation.csv`, `canonical_field_mapping.csv`, `digital_twin_data_quality.csv`, `metrics/canonical_state_evaluation_manifest.json` |
 | Modeling dataset and split | `tables/modeling_dataset_summary.csv`, `sample_exclusion_summary.csv`, `temporal_split.csv`, `feature_definition.csv` |
 | Forecasting vs persistence | `metrics/forecast_metrics.csv`, `tables/baseline_model_comparison.csv`, `metrics/test_predictions.csv`, `metrics/forecast_run_manifest.json` |
+| Uncertainty of Ridge vs persistence | `metrics/bootstrap_persistence_comparison.csv` (blocks of 30, 60, 120 samples) |
 | Occupancy ablation | `metrics/occupancy_ablation_metrics.csv`, `occupancy_ablation_bootstrap.csv`, `occupancy_ablation_test_predictions.csv`, `tables/fair_ablation_check.csv`, `occupancy_level_error.csv` |
 | Decision support | `tables/decision_support_rule_summary.csv`, `decision_support_scenarios.csv`, `decision_support_consistency.csv`, `metrics/decision_support_manifest.json` |
 | Figures | `figures/*.png` |
@@ -31,6 +32,9 @@ Every file here is written by [`scripts/run_primary_pipeline.sh`](../scripts/run
 | Ridge, with occupancy MAE (W) | 1.955 | 1.086 |
 | Ridge, power history only MAE (W) | 2.555 | 1.036 |
 | Occupancy values in training data | 0 only | 3 only |
+| MAE(Ridge, non-occupancy) − MAE(persistence), 95% CI, 30-min blocks | 0.700 [0.338, 1.162] W | 0.128 [−0.628, 0.649] W |
 | Active recommendations | 304 of 784 (all `DS-RULE-003`) | 8 of 136 (all `DS-RULE-002`) |
+
+On the full recording persistence is more accurate than every Ridge model for all three block lengths (all intervals above zero). In the camera-active period every interval includes zero: with 136 test samples the data cannot separate persistence from Ridge. Its 120-sample result rests on only two blocks and should not be read as more precise.
 
 In both runs the occupancy model equals its control to within 10⁻¹³ W because occupancy is constant in the training data, so the bootstrap interval of the MAE difference is degenerate. The configured bootstrap block (1,440 samples) is capped at the test-set length in both runs.

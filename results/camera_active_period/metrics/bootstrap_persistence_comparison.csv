@@ -1,0 +1,10 @@
+comparison,metric_definition,test_samples,block_size_samples,block_count,iterations,confidence_level,mae_ridge_w,mae_persistence_w,mae_difference_w,ci_lower_w,ci_upper_w,persistence_better_supported
+historical_power_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,30,5,1000,0.95,1.036026426135793,0.9576603041837918,0.0783661219520009,-0.5689382470716354,0.5016155957180164,False
+historical_power_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,60,3,1000,0.95,1.036026426135793,0.9576603041837918,0.0783661219520009,-0.5187124497049826,0.36039026783700867,False
+historical_power_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,120,2,1000,0.95,1.036026426135793,0.9576603041837918,0.0783661219520009,-0.031287215334517116,0.20766337778670524,False
+non_occupancy_multivariate_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,30,5,1000,0.95,1.086027429739058,0.9576603041837918,0.1283671255552661,-0.6281004055193715,0.6492500730707799,False
+non_occupancy_multivariate_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,60,3,1000,0.95,1.086027429739058,0.9576603041837918,0.1283671255552661,-0.56473911824701,0.521204882945283,False
+non_occupancy_multivariate_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,120,2,1000,0.95,1.086027429739058,0.9576603041837918,0.1283671255552661,-0.051007880331586854,0.22921729226618848,False
+occupancy_multivariate_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,30,5,1000,0.95,1.08602742973906,0.9576603041837918,0.12836712555526825,-0.6281004055193727,0.6492500730707842,False
+occupancy_multivariate_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,60,3,1000,0.95,1.08602742973906,0.9576603041837918,0.12836712555526825,-0.5647391182470102,0.5212048829452891,False
+occupancy_multivariate_ridge_vs_persistence,mae_ridge_minus_mae_persistence,136,120,2,1000,0.95,1.08602742973906,0.9576603041837918,0.12836712555526825,-0.051007880331586805,0.2292172922661899,False

@@ -112,6 +112,16 @@ OCCUPANCY ABLATION
 - Conclusion: the contribution of occupancy to power forecasting could NOT be tested on
   this recording. Do not claim that occupancy improves, or does not improve, forecasts.
 
+OCCUPANCY FRESHNESS (limitation; data kept as recorded, nothing removed)
+- In the camera-active period occupancy changes only once: 3 from 22 May 17:11:19 UTC
+  (through the night) and 5 from 23 May 15:25:22 UTC to the end.
+- The people counter counts with YOLO on every frame and publishes every 5 s, so a live
+  count would be expected to vary. The gateway repeats the most recent camera snapshot
+  and does not store when it was received (staleness_seconds = null).
+- So the recorded count may be a stale snapshot; this cannot be confirmed without camera
+  logs. Write it as a limitation in Methods 2.1 and the Discussion. Do not say the
+  camera failed, and do not say the count is correct.
+
 DECISION SUPPORT, TEST SET (rules DS-RULE-000 ... DS-RULE-004)
 - Full recording (n = 779): DS-RULE-003 (occupancy > 0 and temperature > 32 C or
   humidity > 75%) 299 (38.4%); DS-RULE-004 (normal monitoring) 480 (61.6%);
@@ -119,7 +129,9 @@ DECISION SUPPORT, TEST SET (rules DS-RULE-000 ... DS-RULE-004)
   Test occupancy: 3 persons in 693 samples, 5 persons in 86.
 - Camera-active period (n = 136): DS-RULE-002 (forecast - current power > 2 W, uses the
   forecast) 8 (5.9%); DS-RULE-004 128 (94.1%).
-- Occupancy is used by DS-RULE-001 and DS-RULE-003.
+- Occupancy is used by DS-RULE-001 and DS-RULE-003. All 299 DS-RULE-003 recommendations
+  occur at a recorded occupancy of 3, so they rest on occupancy as recorded by the
+  system, not on verified occupancy (see OCCUPANCY FRESHNESS).
 - Not evaluated: user accept/reject, outcomes after recommendations, validated comfort
   thresholds, autonomous control.
 
@@ -195,6 +207,7 @@ Centang setiap baris setelah dikerjakan di Word. Kolom "Poin" merujuk ke nomor p
 - [ ] **Table 6** diganti dengan `table6_decision_support`.
 - [ ] **Figure 7** diganti dengan `fig7_rule_frequency.png`. Hapus "18,126 held-out samples" dari caption.
 - [ ] **(9)** **Figure 8** diganti dengan `fig8a_outcomes_by_occupancy.png` (a) dan `fig8b_forecast_delta_by_rule.png` (b), resolusi asli 300 dpi. Saat menyisipkan, jangan biarkan Word mengompres gambar (File → Opsi → Tingkat Lanjut → "Jangan kompres gambar dalam file").
+- [ ] **(3, 6)** Keterbatasan occupancy: hanya berubah sekali (3 lalu 5 mulai 23 Mei 15:25:22 UTC), kemungkinan snapshot yang tidak diperbarui, tidak dapat dipastikan. Tulis di Metode 2.1 dan Diskusi, termasuk dampaknya pada 299 rekomendasi DS-RULE-003. Data tidak diubah.
 - [ ] Diskusi: persistence sebagai baseline terkuat; occupancy tidak dapat diuji karena kamera aktif sekitar 25 jam dan occupancy konstan di data latih; ini justru menunjukkan pentingnya pembedaan missing vs zero.
 
 ### Kesimpulan, pernyataan AI, referensi

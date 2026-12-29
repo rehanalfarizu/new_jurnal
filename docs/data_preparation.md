@@ -88,6 +88,23 @@ The script writes two files:
 
 The full-recording analysis uses the unmasked file from step 2. Its test period (2026-05-23 03:52–18:22 UTC) lies entirely after the cut-off, so its test occupancy and decision-support results use recorded camera values only.
 
+## Known limitation — occupancy freshness
+
+Recorded occupancy is kept as recorded, but its freshness cannot be verified. No value is changed or removed because of this.
+
+| Observation | Source |
+| --- | --- |
+| In the camera-active period occupancy changes only once: 3 from 2026-05-22 17:11:19 UTC (00:11 WIB, so through the night) and 5 from 2026-05-23 15:25:22 UTC to the end. | `data/source/sensor_data_camera_window.csv` |
+| The people counter runs YOLO detection on every frame and publishes the count every 5 s (`PUBLISH_INTERVAL = 5`). A live count would be expected to vary. | `people_counter_yolo.py` in the system repository (`dashboard_digitaltwin/sensor iot/raspberry-pi/`) |
+| The gateway joins each sensor reading with the most recent camera snapshot, so a camera that stops publishing leaves the last count repeated. | [data provenance](data_provenance.md) |
+| The time the gateway last received a camera message is not stored, so `staleness_seconds` is `null` in every canonical record. | [canonical twin state](canonical_twin_state.md) |
+
+The constant count may therefore be a stale snapshot rather than a live count; without camera logs this cannot be confirmed or ruled out. Consequences:
+
+- All 299 `DS-RULE-003` recommendations in the full-recording test set occur at a recorded occupancy of 3. They rest on occupancy as recorded by the system, not on verified occupancy.
+- The occupancy ablation was already not testable (occupancy constant in the training data); this limitation does not change that result.
+- Storing the receive time of each camera message at the gateway would make stale occupancy detectable in future recordings.
+
 ## Step 4 — Pipeline
 
 The stages in `src/` run with the settings in [`configs/`](../configs/). They validate the schema, types, ranges and timestamps, build a one-minute UTC grid (bins without telemetry stay missing), compute non-future features and the `t + 30 min` target, split chronologically 70/15/15, fit the models and apply the decision rules. Each stage reports the records it excludes and why; see `results/*/tables/sample_exclusion_summary.csv` and `preprocessing_report.csv`.

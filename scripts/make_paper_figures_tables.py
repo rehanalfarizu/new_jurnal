@@ -85,7 +85,19 @@ def save(fig: plt.Figure, name: str) -> None:
 
 
 def utc_axis(axis: plt.Axes) -> None:
-    axis.xaxis.set_major_formatter(mdates.DateFormatter("%d %b\n%H:%M"))
+    """Concise UTC time axis: the date is written once, where the day changes."""
+    locator = mdates.AutoDateLocator(minticks=5, maxticks=9, tz="UTC")
+    formatter = mdates.ConciseDateFormatter(locator, tz="UTC",
+                                            formats=["%Y", "%b", "%d %b", "%H:%M", "%H:%M", "%S"],
+                                            zero_formats=["", "%Y", "%b", "%d %b", "%H:%M", "%H:%M"],
+                                            offset_formats=[""] * 6)   # dates go in the axis label
+    axis.xaxis.set_major_locator(locator)
+    axis.xaxis.set_major_formatter(formatter)
+
+
+def minus(value: float, fmt: str = "+.2f") -> str:
+    """Format with a typographic minus sign, as matplotlib does on the axes."""
+    return format(value, fmt).replace("-", "\u2212")
 
 
 def minute_grid(folder: Path) -> pd.DataFrame:
@@ -101,6 +113,15 @@ def predictions(folder: Path) -> pd.DataFrame:
     frame = base.merge(ablation, on="timestamp_utc", validate="one_to_one")
     frame["t"] = pd.to_datetime(frame["timestamp_utc"], utc=True)
     return frame.sort_values("t")
+
+
+def n_test(folder: Path) -> int:
+    """Number of held-out test samples, read from the published predictions."""
+    return len(pd.read_csv(folder / "metrics" / "test_predictions.csv"))
+
+
+def audit(name: str) -> dict:
+    return json.loads((FULL / "metrics" / name).read_text())
 
 
 def split_table(folder: Path) -> pd.DataFrame:
@@ -123,7 +144,7 @@ def figure_1() -> None:
             axis.step(grid["t"], grid[column], where="post", color=colour, lw=1.6)
             axis.set_ylim(-0.4, 5.8)
             axis.text(grid["t"].min() + (CAMERA_START - grid["t"].min()) / 2, 2.6,
-                      "camera not running:\nstored as 0, treated as missing",
+                      "camera not running:\noccupancy stored as 0 (no camera data)",
                       ha="center", va="center", color=INK2, fontsize=9.5)
         else:
             axis.plot(grid["t"], grid[column], color=colour, lw=0.8)
@@ -135,9 +156,10 @@ def figure_1() -> None:
     if off_scale:
         axes[0].text(grid["t"].min(), ceiling, f"  {off_scale} minute(s) above {ceiling} W off scale "
                      f"(max {power.max():.0f} W)", color=INK2, fontsize=9, va="top")
-    axes[0].text(CAMERA_START, 4, "  camera starts 22 May 17:11 UTC", color=INK2, fontsize=9, va="bottom")
+    axes[0].annotate("camera starts 22 May 17:11 UTC", xy=(CAMERA_START, 4), xytext=(6, 0),
+                     textcoords="offset points", color=INK2, fontsize=9, va="bottom")
     utc_axis(axes[-1])
-    axes[-1].set_xlabel("Time (UTC), one-minute means")
+    axes[-1].set_xlabel("Time (UTC), 19–23 May 2026, one-minute means")
     save(fig, "fig1_recording_overview.png")
 
 
@@ -180,8 +202,11 @@ def figure_2() -> None:
     y = stack(top - 3, [
         (52, ["Historical Smart-Room Telemetry", "source workbook export (.xlsx), 92,160 rows"], True, "white"),
         (60, ["Step 1  Verbatim CSV conversion", "cell text copied as stored; 0 values changed"], True, prep_fill),
-        (60, ["Step 2  Manual test messages removed", "2 rows sent by the authors; 0 generated"], True, prep_fill),
-        (60, ["Step 3  Camera-active run only", "rows from first camera reading: 24,808; 0 generated"], True, prep_fill),
+        (60, ["Step 2  Manual test messages removed",
+              f"{audit('test_message_audit.json')['rows_removed']} rows sent by the authors; 0 generated"], True, prep_fill),
+        (60, ["Step 3  Camera-active run only",
+              f"rows from first camera reading: {audit('camera_mask_audit.json')['window_records']:,}; 0 generated"],
+         True, prep_fill),
         (46, ["Data Validation & UTC Normalization"], False, "white"),
     ], blue)
     arrow(40, y, 40, y - GAP)
@@ -260,8 +285,8 @@ def figure_2() -> None:
 
 def figure_3() -> None:
     fig, axes = plt.subplots(2, 1, figsize=(8.5, 6.4), constrained_layout=True)
-    for axis, folder, title in ((axes[0], FULL, "(a) Full recording, test period (784 samples)"),
-                                (axes[1], CAM, "(b) Camera-active period, test period (136 samples)")):
+    for axis, folder, title in ((axes[0], FULL, f"(a) Full recording, test period (n = {n_test(FULL)})"),
+                                (axes[1], CAM, f"(b) Camera-active period, test period (n = {n_test(CAM)})")):
         frame = predictions(folder).set_index("t").asfreq("1min").reset_index()
         axis.plot(frame["t"], frame["actual_power_w"], color=OBSERVED, lw=1.6, label="Observed")
         axis.plot(frame["t"], frame["persistence_prediction_w"], color=PERSISTENCE, lw=1.4, label="Persistence")
@@ -271,7 +296,7 @@ def figure_3() -> None:
         axis.set_ylabel("Power proxy at t+30 (W)")
         utc_axis(axis)
     axes[0].legend(loc="lower left", bbox_to_anchor=(0, 1.12), ncols=3, fontsize=9.5)
-    axes[1].set_xlabel("Forecast origin time (UTC)")
+    axes[1].set_xlabel("Forecast origin time (UTC), 23 May 2026")
     save(fig, "fig3_observed_vs_predicted.png")
 
 
@@ -284,22 +309,25 @@ def figure_4() -> None:
     low, high = np.percentile(np.concatenate([r.to_numpy() for r, _ in residual.values()]), [1, 99])
     bins = np.linspace(low, high, 41)
     fig, axes = plt.subplots(1, 2, figsize=(8.5, 3.4), sharey=True, constrained_layout=True)
-    for axis, (name, (values, colour)) in zip(axes, residual.items()):
+    for axis, letter, (name, (values, colour)) in zip(axes, "ab", residual.items()):
         axis.hist(values.clip(low, high), bins=bins, color=colour, edgecolor="white", linewidth=0.6)
         axis.axvline(0, color=REFERENCE, lw=1, ls="--")
-        axis.set_title(f"{name}\nmean {values.mean():+.2f} W, MAE {values.abs().mean():.2f} W", loc="left")
+        axis.set_title(f"({letter}) {name}", loc="left")
+        axis.text(0.03, 0.96, f"mean {minus(values.mean())} W\nMAE {values.abs().mean():.2f} W",
+                  transform=axis.transAxes, ha="left", va="top", fontsize=9.5, color=INK,
+                  bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=GRID))
         axis.set_xlabel("Residual: predicted − observed (W)")
     axes[0].set_ylabel("Test samples")
-    fig.text(1.0, -0.02, "Central 98% shown; values outside are counted in the end bins.",
-             ha="right", fontsize=8.5, color=INK2)
+    fig.text(0.0, -0.05, "Central 98% of residuals shown; values outside are counted in the end bins.",
+             ha="left", fontsize=8.5, color=INK2)
     save(fig, "fig4_residuals.png")
 
 
 def figure_5() -> None:
     models = ["historical_power_ridge", "non_occupancy_multivariate_ridge", "occupancy_multivariate_ridge"]
     fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.6), sharey=True, constrained_layout=True)
-    for axis, folder, title in ((axes[0], FULL, "(a) Full recording (784 test samples)"),
-                                (axes[1], CAM, "(b) Camera-active period (136)")):
+    for axis, folder, title in ((axes[0], FULL, f"(a) Full recording (n = {n_test(FULL)})"),
+                                (axes[1], CAM, f"(b) Camera-active period (n = {n_test(CAM)})")):
         table = pd.read_csv(folder / "metrics" / "bootstrap_persistence_comparison.csv")
         for row_index, model in enumerate(models):
             rows = table[table["comparison"] == f"{model}_vs_persistence"].sort_values("block_size_samples")
@@ -311,7 +339,7 @@ def figure_5() -> None:
                           label=f"{int(row['block_size_samples'])}-min blocks" if row_index == 0 else None)
         axis.axvline(0, color=REFERENCE, lw=1, ls="--")
         axis.set_title(title, loc="left")
-        axis.set_xlabel("MAE(Ridge) − MAE(persistence), W\n(> 0: persistence more accurate)")
+        axis.set_xlabel("MAE(Ridge) − MAE(persistence) (W)\n> 0: persistence more accurate")
         axis.grid(axis="y", visible=False)
     axes[0].set_yticks(range(3), [MODEL_LABELS[m] for m in models])
     axes[0].invert_yaxis()
@@ -336,8 +364,10 @@ def figure_6() -> None:
         axis.set_ylabel("Occupancy (persons)")
         axis.set_title(title, loc="left")
         utc_axis(axis)
-    axes[0].text(CAMERA_START, 1.0, "  camera starts", color=INK2, fontsize=9)
-    axes[1].set_xlabel("Time (UTC)")
+    axes[0].annotate("camera starts", xy=(CAMERA_START, 1.0), xytext=(6, 0), textcoords="offset points",
+                     color=INK2, fontsize=9, va="center")
+    axes[0].set_xlabel("Time (UTC), 19–23 May 2026")
+    axes[1].set_xlabel("Time (UTC), 22–23 May 2026")
     save(fig, "fig6_occupancy_by_split.png")
 
 
@@ -351,8 +381,8 @@ def figure_7() -> None:
     labels = {"DS-RULE-000": "000\ninvalid", "DS-RULE-001": "001\nunoccupied", "DS-RULE-002": "002\nforecast",
               "DS-RULE-003": "003\nhot/humid", "DS-RULE-004": "004\nnormal"}
     fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.6), constrained_layout=True)
-    for axis, folder, title in ((axes[0], FULL, "(a) Full recording (784 test samples)"),
-                                (axes[1], CAM, "(b) Camera-active period (136)")):
+    for axis, folder, title in ((axes[0], FULL, f"(a) Full recording (n = {n_test(FULL)})"),
+                                (axes[1], CAM, f"(b) Camera-active period (n = {n_test(CAM)})")):
         counts = rule_counts(folder)
         bars = axis.bar(range(len(counts)), counts.to_numpy(), width=0.62,
                         color=[RULE_COLORS[r] for r in counts.index])
@@ -416,11 +446,13 @@ def figure_8() -> None:
             line.set_color(colour)
         parts["fliers"][index].set(marker="o", markersize=3.5, markerfacecolor=colour, markeredgecolor="none")
     axis.axhline(2.0, color=REFERENCE, lw=1, ls="--")
-    axis.text(len(rules) + 0.45, 2.0, "DS-RULE-002\nthreshold 2 W", va="center", fontsize=8.5, color=INK2)
+    axis.annotate("DS-RULE-002 threshold (2 W)", xy=(0.55, 2.0), xytext=(0, 3), textcoords="offset points",
+                  va="bottom", ha="left", fontsize=8.5, color=INK2)
+    axis.set_ylim(top=2.9)
     axis.set_xticks(range(1, len(rules) + 1),
                     [f"{r}\n(n={len(d)})" for r, d in zip(rules, data)])
     axis.set_ylabel("Forecast − current power (W)")
-    axis.set_title("(b) Forecast delta by emitted rule, full recording", loc="left")
+    axis.set_title("(b) Forecast change by emitted rule, full recording", loc="left")
     axis.grid(axis="x", visible=False)
     save(fig, "fig8b_forecast_delta_by_rule.png")
 

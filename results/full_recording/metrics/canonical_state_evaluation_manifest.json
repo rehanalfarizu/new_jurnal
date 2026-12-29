@@ -1,0 +1,52 @@
+{
+  "stage": 5,
+  "generated_at_utc": "2026-12-29T13:50:10.286088+00:00",
+  "input_file": "sensor_data_workbook.csv",
+  "input_sha256": "e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1",
+  "config_sha256": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
+  "code_sha256": {
+    "src/twin_state/evaluation.py": "786aaf3d65d65725a166c008a6dbb5dbb3c0c6998d60790acdfd4c7a8348f0b6",
+    "src/twin_state/canonical.py": "403e16a1bb4a4e51398fc6a34543700bc46969871d06ea6b70b9be142d2b8694"
+  },
+  "git_commit": "9298a93c942585e7d0a22c77c4dc82150600bf97",
+  "working_tree_dirty": true,
+  "schema_version": "1.0.0-research",
+  "summary": {
+    "total_raw_records_evaluated": 92160,
+    "successful_canonical_transformations": 92160,
+    "failed_canonical_transformations": 0,
+    "schema_conforming_records": 92160,
+    "schema_conformity_rate": 1.0,
+    "required_field_completeness_rate": 0.9999972873263889,
+    "data_type_validity_rate": 1.0,
+    "timestamp_validity_rate": 1.0,
+    "value_preservation_rate": 1.0,
+    "determinism_checks": 11,
+    "determinism_failures": 0,
+    "non_monotonic_source_pairs": 0,
+    "duplicate_timestamp_rows": 0,
+    "temporal_gaps": 8,
+    "room_id_unresolved_records": 92160,
+    "staleness_unavailable_records": 92160
+  },
+  "validation_counters": {
+    "quality_flags": {
+      "missing_occupancy_count": 2,
+      "room_id_unresolved": 92160
+    },
+    "schema_violations": {},
+    "transformation_errors": {}
+  },
+  "limitations": [
+    "Tidak tersedia timestamp independen camera capture.",
+    "Tidak tersedia timestamp independen sensor measurement.",
+    "Tidak tersedia timestamp independen gateway arrival.",
+    "Tidak tersedia timestamp independen cloud ingestion.",
+    "Physical-to-digital latency, occupancy staleness, exact camera-sensor synchronization, dan end-to-end synchronization performance tidak dapat dihitung."
+  ],
+  "official_outputs": {
+    "canonical_state_evaluation": "results/full_recording/tables/canonical_state_evaluation.csv",
+    "canonical_field_mapping": "results/full_recording/tables/canonical_field_mapping.csv",
+    "digital_twin_data_quality": "results/full_recording/tables/digital_twin_data_quality.csv"
+  }
+}

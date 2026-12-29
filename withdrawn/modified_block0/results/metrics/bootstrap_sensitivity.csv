@@ -1,0 +1,5 @@
+block_size,observed_improvement_w,ci_lower_w,ci_upper_w,ci_width_w,covers_zero,significant
+30,0.111721,0.087568,0.134341,0.046773,False,True
+60,0.111721,0.080837,0.139972,0.059135,False,True
+120,0.111721,0.081183,0.150155,0.068972,False,True
+240,0.111721,0.076739,0.155349,0.07861,False,True

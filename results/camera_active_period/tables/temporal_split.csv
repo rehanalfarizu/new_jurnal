@@ -1,0 +1,4 @@
+split,start_timestamp_utc,end_timestamp_utc,minute_bins,minute_bins_observed,usable_samples,boundary_excluded_samples
+train,2026-05-22T17:11:00Z,2026-05-23T10:48:00Z,1058,1058,964,30
+validation,2026-05-23T10:49:00Z,2026-05-23T14:34:00Z,226,226,196,30
+test,2026-05-23T14:35:00Z,2026-05-23T18:22:00Z,228,228,136,0

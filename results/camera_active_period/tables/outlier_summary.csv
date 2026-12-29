@@ -1,0 +1,7 @@
+variable,q1,q3,iqr_lower_fence,iqr_upper_fence,di_bawah_fence,di_atas_fence,total_outlier_iqr,interpretasi,tindakan
+temperature_c,28.6,31.6,24.1,36.1,0,0,0,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
+humidity_percent,64,74,49,89,0,0,0,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
+voltage_v,226,235.2,212.2,249,148,17,165,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
+current_a,0.16,0.17,0.145,0.185,19,3,22,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
+power_w,36.3,39.4,31.65,44.05,9,3,12,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
+occupancy_count,3,3,3,3,1,3195,3196,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan

@@ -1,6 +1,8 @@
 # Provenance data
 
-Evaluasi utama manuskrip revisi ronde 2 memakai 92.160 baris dari rekaman asli sekitar empat hari. Replay berisi 22 salinan dengan payload yang sama dan timestamp yang digeser. Rentang kalender replay sekitar 89,09 hari berasal dari penggeseran itu. Artefak eksperimen di `results/` serta tag `experiment-v1.0` dan `experiment-v1.0-evidence` berasal dari replay. Lihat [akses data dan batas verifikasi](reproducibility.md).
+Seluruh hasil utama berasal dari **satu rekaman lapangan asli**: workbook ekspor Azure `sensor_data_export_2026-05-17_to_2026-05-23.xlsx` (SHA-256 `dd8b5028eda7bca0265da4ada881e1ed1f1ec84afb6b6f0a33cd82f9984f4d29`), 92.160 baris, 19 Mei 2026 17:10 UTC sampai 23 Mei 2026 18:22 UTC. Workbook dikonversi ke CSV tanpa mengubah nilai sel; satu-satunya perlakuan adalah menandai occupancy sebagai missing selama kamera belum menyala. Setiap langkah, aturan, alasan, dan jumlah record terdampak tercatat di [persiapan data](data_preparation.md).
+
+CSV yang dipakai pada versi naskah sebelumnya **bukan salinan utuh** workbook ini: timestamp digeser, 79.280 nilai occupancy diubah, dan nilai nol listrik diganti. Replay 22 kali (2.027.520 baris, sekitar 89,09 hari) dibuat dari CSV tersebut. Keduanya, termasuk tag `experiment-v1.0` dan `experiment-v1.0-evidence`, **ditarik**; lihat [withdrawn/](../withdrawn/README.md).
 
 ## Rantai provenance yang digunakan
 
@@ -11,7 +13,9 @@ Physical Room
   → Gateway
   → Azure / Cloud
   → Historical Storage
-  → CSV Export
+  → Workbook Export (.xlsx)
+  → Verbatim CSV Conversion
+  → Camera-Inactive Occupancy → Missing
   → UTC Normalization
   → Validation
   ├─→ Transformasi dan pemeriksaan Canonical Twin State
@@ -26,8 +30,10 @@ Physical Room
 | Gateway | Gateway menggabungkan state sensor terbaru dan snapshot kamera terbaru | Diverifikasi dari perilaku kode |
 | Azure / Cloud | Pesan dikirim ke layanan cloud/Azure | Diverifikasi dari implementasi |
 | Historical Storage | Record gabungan disimpan sebagai histori | Struktur field sesuai ekspor CSV |
-| CSV Export | Delapan kolom pada CSV historis menjadi sumber kedua cabang. File input eksperimen beku `sensor_data.csv` memuat replay. | Skema diperiksa dari file. Query ekspor tidak tersedia. |
-| UTC Normalization | Timestamp tanpa zona waktu diinterpretasikan sebagai UTC tanpa menggeser jam | Asumsi yang didokumentasikan dalam konfigurasi sistem. CSV tidak menyediakan acuan jam independen. |
+| Workbook Export | Workbook ekspor Azure dengan delapan kolom, termasuk `Timestamp` ber-suffix `Z`. Menjadi sumber kedua cabang analisis. | Skema dan checksum diperiksa dari file. Query ekspor tidak tersedia. |
+| Verbatim CSV Conversion | `scripts/xlsx_to_csv.py` menyalin teks setiap sel apa adanya | 0 nilai berubah; audit di `results/full_recording/metrics/workbook_conversion_audit.json` |
+| Camera-Inactive Occupancy → Missing | Occupancy sebelum nilai non-zero pertama (2026-05-22 17:11:19 UTC) ditandai missing | 67.351 record; 0 nilai dibuat; audit di `results/full_recording/metrics/camera_mask_audit.json` |
+| UTC Normalization | Timestamp ber-suffix `Z` dikonversi ke UTC tanpa menggeser jam | Diterapkan oleh `parse_timestamp_utc`; seluruh 92.160 timestamp dapat diparse |
 | Validation | Schema, tipe, missing, duplikasi, gap, range, dan outlier diperiksa | Dijalankan dan diuji di repository ini |
 | Canonical Twin State | Raw record dipetakan ke struktur canonical versi penelitian | Diimplementasikan di `src/twin_state/canonical.py` |
 

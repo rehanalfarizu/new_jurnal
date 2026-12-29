@@ -1,0 +1,2 @@
+method,metric,metric_definition,block_size_samples,iterations,confidence_level,observed_mae_improvement_w,mae_improvement_ci_lower_w,mae_improvement_ci_upper_w,supports_positive_improvement
+moving_block_bootstrap_paired_absolute_error_improvement,mae_improvement_w,mae_control_minus_mae_treatment,784,1000,0.95,-2.383580861031969e-14,-2.383580861031969e-14,-2.383580861031969e-14,False

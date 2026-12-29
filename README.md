@@ -1,47 +1,65 @@
-# A Canonical-State Digital Twin Framework for Occupancy-Aware Smart-Room Power Forecasting and Decision Support
+# A Canonical-State Digital Twin Framework for Occupancy-Aware Smart-Room Decision Support and Power Forecasting
 
-This study evaluates an offline digital twin for a residential living room. It checks whether a canonical state preserves historical telemetry, whether recorded occupancy improves forecasts of a power proxy from one monitored outlet, and which rules use those forecasts to produce recommendations for human review.
+This repository contains the code, configuration and published results of an offline digital twin for a residential living room. It evaluates three things on one field recording:
 
-## Primary evaluation and replay
+1. whether a canonical twin state preserves the recorded telemetry;
+2. how well 30-minute-ahead forecasts of an outlet power proxy compare with persistence, and whether occupancy can be shown to add predictive value;
+3. which transparent rules turn the current state, occupancy and forecast into recommendations for human review.
 
-| Evaluation | Data | Results and access |
-| --- | --- | --- |
-| **Primary four-day recording** | 92,160 original records and 783 held-out samples | Adding occupancy reduced Ridge MAE by 4.09% relative to the matched Ridge control. Persistence had the lowest MAE. Of the 783 test samples, 305 produced active recommendations, all from the current-state environmental rule. The round 2 manuscript reports the aggregate results. Supporting files and scripts can be requested from the corresponding author. Access to the private recording is subject to privacy restrictions. |
-| **Replay comparison** | 22 copies of the recording with shifted timestamps, yielding 2,027,520 rows and 18,126 held-out samples | The replay checks canonical transformation at higher volume and provides descriptive forecasting and rule comparisons. Its 89.09-day timeline contains repeated observations across partitions. The frozen files in [results/](results/) and both public experiment tags are replay artifacts. |
+## Data: one original field recording
 
-The outlet power proxy retains the numerical scale of the source column labeled `Daya (W)`. The target is the mean in the bin labeled `t + 30 min`, about 29 minutes after the origin bin closes.
+| Item | Value |
+| --- | --- |
+| Source | Azure export workbook `sensor_data_export_2026-05-17_to_2026-05-23.xlsx` |
+| SHA-256 (workbook) | `dd8b5028eda7bca0265da4ada881e1ed1f1ec84afb6b6f0a33cd82f9984f4d29` |
+| Records | 92,160 rows, 8 columns, one gateway (`RASPBERRY_PI_GATEWAY_001`) |
+| Period | 2026-05-19 17:10 UTC to 2026-05-23 18:22 UTC (4.05 days) |
+| Camera | Not running before 2026-05-22 17:11:19 UTC; occupancy recorded only for the last ~25 hours |
 
-## Analysis workflow
+The recording was made in a private home and is not published. The editor can be given confidential access to the workbook for verification; its checksum above identifies the file. Every step from the workbook to the analyzed file is listed in [data preparation](docs/data_preparation.md): cell values are copied verbatim, and the only treatment is to mark occupancy as missing while the camera was off. No value is filled in or generated.
 
-```text
-Validated historical CSV
-├── Per-row transformation → Canonical Twin State → schema and preservation checks
-└── One-minute aggregation → features and t+30 target → chronological evaluation
-        ├── Baselines and paired occupancy ablation → held-out predictions
-        └── Current one-minute state ──────────────────────┐
-            Held-out occupancy-aware predictions ─────────┤
-                                              UTC timestamp join
-                                                         ↓
-                                         Rule traces for human review
-```
+## Main results
 
-The forecasting branch reads the CSV directly and builds its own minute grid. Serialized canonical state is absent from the model inputs. Decision support joins the held-out occupancy-aware forecast with the current power proxy, occupancy, temperature, and humidity from the minute grid. The workflow runs offline on historical data and ends at a recommendation trace. See the [architecture and manuscript-to-code map](docs/architecture.md).
+All results come from the original recording. Chronological split 70/15/15; held-out test set of 784 one-minute samples.
+
+| 30-minute-ahead power forecast | Test MAE (W) | Test R² |
+| --- | ---: | ---: |
+| **Persistence** | **1.255** | 0.312 |
+| Ridge, non-occupancy features | 1.955 | −0.380 |
+| Ridge, with occupancy features | 1.955 | −0.380 |
+| Ridge, power history only | 2.555 | −1.153 |
+
+- **Canonical twin state:** 92,160 of 92,160 records transformed and schema-conforming; 0 of 737,278 source values changed.
+- **Forecasting:** persistence is the strongest model. No Ridge model outperforms it.
+- **Occupancy:** its forecasting contribution cannot be tested on this recording. Occupancy is constant in the training data (0 before the camera started; 3 in the camera-active period), so the occupancy model is identical to its control.
+- **Decision support:** 304 of 784 test samples received an active recommendation, all from the occupied-room environmental rule (`DS-RULE-003`), which uses recorded occupancy. No active recommendation in the full-recording test set used the forecast.
+
+Full tables, predictions and figures: [results/](results/README.md).
+
+## Withdrawn results
+
+Earlier versions of the manuscript reported results from a 22-fold replay of a modified copy of this recording (2,027,520 rows over 89.09 days). Those results are withdrawn. They are archived, unchanged and clearly labelled, in [withdrawn/](withdrawn/README.md), together with an explanation of what was wrong with them. The tags `experiment-v1.0` and `experiment-v1.0-evidence` belong to the withdrawn replay.
 
 ## Repository map
 
 | Path | Contents |
 | --- | --- |
-| [src/](src/) | Preprocessing, canonical-state checks, features, forecasting, temporal evaluation, and decision rules |
-| [configs/](configs/) | Experiment, feature, and rule settings |
-| [scripts/](scripts/) and [tests/](tests/) | Artifact checks, figure utilities, and unit tests |
-| [notebooks/](notebooks/) | Reviewer walkthroughs of the methods and stored replay evidence |
-| [docs/](docs/) and [data/](data/) | Architecture, reproducibility, provenance, and data dictionary |
-| [results/](results/) and [paper/figures/](paper/figures/) | Frozen replay tables, metrics, predictions, and figures |
+| [scripts/](scripts/) | Primary analysis: workbook conversion, camera mask, full pipeline run |
+| [src/](src/) | Preprocessing, canonical twin state, features, forecasting, temporal evaluation, decision rules |
+| [configs/](configs/) | Experiment, feature and rule settings used for the primary analysis |
+| [results/](results/README.md) | Published tables, metrics, test predictions and figures of the primary analysis |
+| [docs/](docs/) | Provenance, data preparation, architecture, canonical state, reproducibility, limitations |
+| [data/](data/README.md) | Data dictionary; the private recording is placed locally in `data/source/` |
+| [tests/](tests/) | Unit tests (`python -m unittest discover -s tests -v`) |
+| [withdrawn/](withdrawn/README.md) | Withdrawn replay and modified-block analyses, kept for transparency |
 
-## Verify the public replay
+## Reproduce
 
-[experiment-v1.0](https://github.com/rehanalfarizu/new_jurnal/tree/experiment-v1.0) freezes the replay experiment. [experiment-v1.0-evidence](https://github.com/rehanalfarizu/new_jurnal/tree/experiment-v1.0-evidence) contains the same frozen replay results and adds verification evidence.
+With authorized access to the workbook and Python 3.11:
 
-The [reviewer notebook](notebooks/00_complete_research_workflow.ipynb) walks through the methods and stored replay outputs. Its default reviewer mode works without the full CSV. To run the walkthrough in Colab, open the [notebook on the main branch](https://colab.research.google.com/github/rehanalfarizu/new_jurnal/blob/main/notebooks/00_complete_research_workflow.ipynb) and select **Runtime → Run all**.
+```bash
+python -m pip install -r requirements.txt
+bash scripts/run_primary_pipeline.sh /path/to/sensor_data_export_2026-05-17_to_2026-05-23.xlsx
+```
 
-To recompute metrics independently from the frozen held-out predictions, use `scripts/verify_reproduction.py` in a disposable checkout of the evidence tag. The [historical experiment summary](EXPERIMENT_SUMMARY.md) describes the replay. For setup, verification coverage, and the separate requirements for rerunning the primary evaluation, see [reproducibility](docs/reproducibility.md).
+This regenerates everything under `results/`. See [reproducibility](docs/reproducibility.md) for what can be checked without the workbook.

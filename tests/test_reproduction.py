@@ -1,4 +1,7 @@
-"""Test that metrics reproduce from frozen predictions."""
+"""Test that the withdrawn replay metrics still reproduce from their frozen predictions.
+
+The replay results are withdrawn (see withdrawn/README.md); this test only
+checks that the archived artifacts are internally consistent."""
 
 from __future__ import annotations
 
@@ -15,7 +18,7 @@ class TestReproduction(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         """Run the reproduction check script once."""
-        root = Path(__file__).resolve().parent.parent
+        root = Path(__file__).resolve().parent.parent / "withdrawn" / "replay_v1"
         script = root / "scripts" / "verify_reproduction.py"
         result = subprocess.run(
             [sys.executable, str(script)],

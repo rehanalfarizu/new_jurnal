@@ -1,6 +1,10 @@
 # Keterbatasan penelitian
 
-- Teks timestamp pada CSV tidak memiliki suffix timezone. Interpretasi sebagai UTC didasarkan pada provenance sistem yang telah diverifikasi; pipeline tidak menggeser clock value ketika melokalisasikan timestamp naive sebagai UTC.
+- Rekaman hanya mencakup 4,05 hari (19–23 Mei 2026) dari satu rumah, satu outlet, dan satu gateway.
+- Kamera belum menyala sebelum 2026-05-22 17:11:19 UTC. Occupancy hanya tercatat sekitar 25 jam terakhir, dan cloud menyimpan data kamera yang tidak ada sebagai 0. Occupancy selama kamera mati ditandai missing (67.351 record); lihat [persiapan data](data_preparation.md).
+- Karena occupancy konstan di data latih (0 pada rekaman penuh, 3 pada periode kamera aktif), kontribusi occupancy terhadap forecasting **tidak dapat diuji** pada rekaman ini. Model dengan dan tanpa occupancy menghasilkan prediksi identik; hal ini bukan bukti bahwa occupancy tidak berguna.
+- Persistence adalah model forecasting terbaik pada kedua analisis; tidak ada model Ridge yang mengunggulinya.
+- Skrip yang dulu menyiapkan CSV analisis dari workbook tidak tersedia; hasil dari CSV tersebut ditarik (lihat [withdrawn/](../withdrawn/README.md)).
 - CSV hanya menyediakan satu timestamp gabungan per record dan tidak menyediakan timestamp independen untuk `camera capture`, `sensor measurement`, `gateway arrival`, atau `cloud ingestion`.
 - Karena bukti waktu independen tersebut tidak tersedia, penelitian ini tidak menghitung atau mengklaim physical-to-digital latency, occupancy staleness, exact camera-sensor synchronization, maupun end-to-end synchronization performance.
 - Occupancy merepresentasikan latest available camera snapshot pada proses gateway. Data saat ini tidak membuktikan nearest-timestamp synchronization.
@@ -10,7 +14,7 @@
 - Jalur pengukuran listrik pada firmware yang diperiksa menggunakan sensing ZMPT101B/SCT013 dan perhitungan apparent power. Hubungannya dengan kemungkinan desain PZEM yang lebih baru tidak dapat ditentukan dari CSV.
 - Akurasi detektor occupancy belum memiliki labeled benchmark pada bukti yang tersedia.
 - Dataset mencakup satu sistem dan satu periode observasi. Generalisasi ke ruang, bangunan, perangkat, atau musim lain memerlukan data tambahan.
-- Hasil occupancy ablation menguji predictive value, bukan causality. Confidence interval yang mencakup nol tidak diubah atau disembunyikan.
+- Occupancy ablation dirancang untuk menguji predictive value, bukan causality. Pada rekaman ini selisih MAE kontrol dan treatment adalah nol, sehingga interval bootstrap-nya degenerate dan tidak informatif.
 - Target forecasting adalah power dalam Watt, bukan energy dalam Wh; hasil tidak menjadi bukti energy saving.
 - Rule kenyamanan dan rekomendasi masih bersifat heuristik, bukan PMV/PPD terkalibrasi atau preferensi penghuni yang diukur.
 - Belum tersedia data penerimaan rekomendasi, tindakan aktual, outcome kenyamanan, atau counterfactual energy untuk mengevaluasi decision support secara empiris.

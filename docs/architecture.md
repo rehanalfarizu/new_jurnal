@@ -1,11 +1,11 @@
 # Analysis architecture and manuscript map
 
-The round 2 manuscript uses the four-day recording as the primary evaluation. The replay checks canonical transformation at higher volume and provides descriptive forecast and decision-support comparisons. The tracked experimental artifacts under `results/` and the tags `experiment-v1.0` and `experiment-v1.0-evidence` cover the replay. See [data provenance](data_provenance.md) and [verification and data access](reproducibility.md).
+All results come from the original field recording (the Azure export workbook), converted verbatim and, for occupancy, masked while the camera was off. See [data preparation](data_preparation.md), [data provenance](data_provenance.md) and [verification](reproducibility.md). The withdrawn replay is described in [withdrawn/](../withdrawn/README.md).
 
-## Two branches from the historical CSV
+## Two branches from the source recording
 
 ```text
-Historical CSV → schema, quality, and timestamp checks
+Source workbook → verbatim CSV (→ camera mask) → schema, quality, and timestamp checks
 ├── Canonical branch
 │   └── Per-row state → schema, completeness, preservation, and determinism checks
 └── Modeling branch
@@ -30,25 +30,24 @@ The minute grid uses arithmetic means for temperature, humidity, voltage, curren
 | Rule | Trigger and role of the forecast |
 | --- | --- |
 | `DS-RULE-000` | Invalid input immediately produces a review trace. The common validation gate requires a valid forecast before the engine evaluates active rules. |
-| `DS-RULE-001` | Zero occupancy and either current or forecast proxy above 40 on the source scale. Current power alone was sufficient in all 45 replay cases. |
-| `DS-RULE-002` | Forecast minus current proxy above 2 on the source scale. This trigger requires the forecast and occurred in 45 replay samples and zero original-recording samples. |
-| `DS-RULE-003` | Positive occupancy and temperature above 32 °C or humidity above 75%. Its trigger uses only current state. It produced all 305 active recommendations on the original recording. |
+| `DS-RULE-001` | Zero occupancy and either current or forecast proxy above 40 on the source scale. Not triggered in either test set, which lies after the camera started and contains no zero occupancy. |
+| `DS-RULE-002` | Forecast minus current proxy above 2 on the source scale. This trigger requires the forecast. 0 samples in the full-recording test set; 8 of 136 in the camera-active period. |
+| `DS-RULE-003` | Positive occupancy and temperature above 32 °C or humidity above 75%. Its trigger uses only current state. It produced all 304 active recommendations in the full-recording test set. |
 | `DS-RULE-004` | Normal-monitoring fallback when valid inputs trigger no active rule. |
 
 The [rule engine](../src/decision_support/engine.py) records all triggered rules in evaluation order. The [configured thresholds](../configs/decision_support.yaml) define research scenarios. The evaluation ends with traceable recommendations for human review. Live synchronization, device control, and operational outcomes are outside its scope.
 
-## Round 2 manuscript-to-code map
+## Manuscript-to-code map
 
-Commands below identify the available entry points. Use the isolated output paths in the [rerun guide](reproducibility.md#rerun-from-authorized-input) when executing a stage. The table names public replay evidence where available.
+Paths are relative to each results folder; the full-recording files are linked. Table and figure numbers follow the revised manuscript's order of results (data, canonical state, forecasting, occupancy, decision support).
 
-| Manuscript item | Implementation and entry point | Evidence and coverage |
+| Manuscript item | Implementation and entry point | Evidence |
 | --- | --- | --- |
-| Tables 1 and 2, dataset and schema | [`analyze_dataset`](../src/preprocessing/pipeline.py), `python -m src.preprocessing.cli explore --input "$CSV"` | [Replay dataset summary](../results/tables/dataset_summary.csv), [schema](../results/tables/column_schema.csv), and [public excerpt manifest](evidence/raw_dataset_sample_manifest.json). The excerpt illustrates the schema. It covers a small portion of the recording. |
-| Figure 1, hourly profile of the original recording | The four-day hourly-profile analysis and figure script are available by request to the corresponding author. The public [`build_hourly_profile.py`](../scripts/build_hourly_profile.py) computes hourly tables for the replay when supplied the matching input at its expected path. | The original hourly profile is reported in Figure 1. [`hourly_profile.csv`](../results/tables/hourly_profile.csv) is the stored replay profile. |
-| Figure 2 and Table 4, workflow and canonical checks | [`CanonicalStateTransformer.transform`](../src/twin_state/canonical.py) and [`evaluate_canonical_state`](../src/twin_state/evaluation.py), `python -m src.twin_state.cli --input "$CSV"` | [Field mapping](../results/tables/canonical_field_mapping.csv) and [canonical evaluation](../results/tables/canonical_state_evaluation.csv) cover the replay. The manuscript also reports the original recording's checks. |
-| Tables 3 and 5, split and held-out forecast performance | [`resample_sensor_csv` and `add_power_target`](../src/features/time_series.py), [`build_temporal_split`](../src/evaluation/temporal.py), and [`fit_ridge_with_validation`](../src/forecasting/pipeline.py), `python -m src.forecasting.cli --input "$CSV"` | [Replay split](../results/tables/temporal_split.csv), [predictions](../results/metrics/test_predictions.csv), and [metrics](../results/metrics/forecast_metrics.csv). The four-day outputs are available by request. |
-| Table 5 and Figures 5 and 6, paired ablation and occupancy-level MAE | [`run_occupancy_ablation` and `moving_block_bootstrap_paired_improvement`](../src/forecasting/occupancy_ablation.py), `python -m src.forecasting.occupancy_cli --input "$CSV"`. The [publication figure utility](../scripts/generate_publication_figures.py) plots the ablation and occupancy-level summaries. | [Replay ablation predictions](../results/metrics/occupancy_ablation_test_predictions.csv), [bootstrap summary](../results/metrics/occupancy_ablation_bootstrap.csv), and [MAE by occupancy](../results/tables/occupancy_level_error.csv). Request the four-day sensitivity scripts and outputs from the author. |
-| Figures 3 and 4, observed versus predicted and residuals | [`_forecast_diagnostics`](../scripts/generate_publication_figures.py), `python scripts/generate_publication_figures.py --repository-root "$REPLAY_COPY"` | [Replay forecast and residual figures](../paper/figures/). Residuals use predicted minus observed. |
-| Table 6 and Figures 7 and 8, rule frequencies and traces | [`run_decision_support_evaluation`](../src/decision_support/evaluation.py) and [`DecisionSupportEngine.evaluate`](../src/decision_support/engine.py), `python -m src.decision_support.cli` with matched inputs. [Publication figure utilities](../scripts/generate_publication_figures.py) read the stored replay traces. | [Replay rule summary](../results/tables/decision_support_rule_summary.csv), [scenarios](../results/tables/decision_support_scenarios.csv), and [consistency checks](../results/tables/decision_support_consistency.csv). The figures use replay outputs. Table 6 also reports the original recording. |
+| Data preparation (Section 2.1, Figure 2) | [`xlsx_to_csv.py`](../scripts/xlsx_to_csv.py), [`mask_camera_inactive.py`](../scripts/mask_camera_inactive.py) | [Conversion audit](../results/full_recording/metrics/workbook_conversion_audit.json), [camera mask audit](../results/full_recording/metrics/camera_mask_audit.json), [data preparation](data_preparation.md) |
+| Dataset and schema | [`analyze_dataset`](../src/preprocessing/pipeline.py), `python -m src.preprocessing.cli explore` | [Dataset summary](../results/full_recording/tables/dataset_summary.csv), [schema](../results/full_recording/tables/column_schema.csv), [data quality](../results/full_recording/tables/data_quality_summary.csv), [gaps](../results/full_recording/tables/temporal_gaps.csv) |
+| Canonical twin state checks | [`CanonicalStateTransformer.transform`](../src/twin_state/canonical.py), [`evaluate_canonical_state`](../src/twin_state/evaluation.py), `python -m src.twin_state.cli` | [Field mapping](../results/full_recording/tables/canonical_field_mapping.csv), [canonical evaluation](../results/full_recording/tables/canonical_state_evaluation.csv) |
+| Split and forecasting vs persistence | [`resample_sensor_csv`, `add_power_target`](../src/features/time_series.py), [`build_temporal_split`](../src/evaluation/temporal.py), [`fit_ridge_with_validation`](../src/forecasting/pipeline.py), `python -m src.forecasting.cli` | [Split](../results/full_recording/tables/temporal_split.csv), [predictions](../results/full_recording/metrics/test_predictions.csv), [metrics](../results/full_recording/metrics/forecast_metrics.csv), [figures](../results/full_recording/figures/) |
+| Occupancy ablation | [`run_occupancy_ablation`, `moving_block_bootstrap_paired_improvement`](../src/forecasting/occupancy_ablation.py), `python -m src.forecasting.occupancy_cli` | [Ablation predictions](../results/full_recording/metrics/occupancy_ablation_test_predictions.csv), [metrics](../results/full_recording/metrics/occupancy_ablation_metrics.csv), [bootstrap](../results/full_recording/metrics/occupancy_ablation_bootstrap.csv), [fair-ablation check](../results/full_recording/tables/fair_ablation_check.csv); camera-active period in [`results/camera_active_period/`](../results/camera_active_period/) |
+| Decision support | [`run_decision_support_evaluation`](../src/decision_support/evaluation.py), [`DecisionSupportEngine.evaluate`](../src/decision_support/engine.py), `python -m src.decision_support.cli` | [Rule summary](../results/full_recording/tables/decision_support_rule_summary.csv), [scenarios](../results/full_recording/tables/decision_support_scenarios.csv), [consistency checks](../results/full_recording/tables/decision_support_consistency.csv) |
 
-The public figure utility uses earlier figure numbering internally. Match the content and source filenames to the round 2 captions. The utility writes its figure outputs under `paper/figures/` in the supplied checkout. The mapping identifies the inputs and plotting code. It does not attest to byte-for-byte reproduction of the figures embedded in the manuscript.
+All stages run in order with [`scripts/run_primary_pipeline.sh`](../scripts/run_primary_pipeline.sh).

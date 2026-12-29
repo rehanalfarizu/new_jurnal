@@ -1,0 +1,13 @@
+model,role,split,metric,value,unit,target
+non_occupancy_multivariate_ridge,control,validation,mae,1.138811322828228,W,target_power_30m
+non_occupancy_multivariate_ridge,control,validation,rmse,1.3848806371916154,W,target_power_30m
+non_occupancy_multivariate_ridge,control,validation,r2,0.6214658916639585,dimensionless,target_power_30m
+non_occupancy_multivariate_ridge,control,test,mae,2.7324127627794397,W,target_power_30m
+non_occupancy_multivariate_ridge,control,test,rmse,3.104408115912968,W,target_power_30m
+non_occupancy_multivariate_ridge,control,test,r2,-1.304920166992694,dimensionless,target_power_30m
+occupancy_multivariate_ridge,treatment,validation,mae,1.107112259338446,W,target_power_30m
+occupancy_multivariate_ridge,treatment,validation,rmse,1.3458200226282726,W,target_power_30m
+occupancy_multivariate_ridge,treatment,validation,r2,0.6425178983463444,dimensionless,target_power_30m
+occupancy_multivariate_ridge,treatment,test,mae,2.6206913375021426,W,target_power_30m
+occupancy_multivariate_ridge,treatment,test,rmse,2.9946130050998634,W,target_power_30m
+occupancy_multivariate_ridge,treatment,test,r2,-1.1447648334684284,dimensionless,target_power_30m

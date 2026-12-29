@@ -1,0 +1,8 @@
+reason,sample_count,proportion_of_minute_bins
+usable,5476,0.9389574759945131
+minute_bin_tanpa_telemetry,39,0.006687242798353909
+minute_bin_tidak_lengkap,0,0.0
+feature_window_tidak_lengkap,137,0.02349108367626886
+target_t_plus_30_tidak_tersedia,41,0.007030178326474623
+forecast_horizon_melintasi_gap,79,0.013545953360768175
+target_melintasi_split_boundary,60,0.0102880658436214

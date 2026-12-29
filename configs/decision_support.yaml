@@ -11,7 +11,7 @@ input:
   occupancy_column: occupancy_count
   timestamp_column: timestamp_utc
   room_id_source: configs/experiment.yaml
-  device_id_source: results/tables/device_summary.csv
+  device_id_source: results/full_recording/tables/device_summary.csv
 
 time_periods_utc:
   - name: night

@@ -14,17 +14,18 @@ from src.twin_state.canonical import RAW_COLUMNS
 
 
 ROOT = Path(__file__).resolve().parents[1]
+WITHDRAWN = ROOT / "withdrawn" / "replay_v1"
 
 
 class ReviewerEvidenceTest(unittest.TestCase):
     def test_raw_excerpt_integrity_schema_and_frozen_source_link(self):
         manifest = json.loads(
-            (ROOT / "docs/evidence/raw_dataset_sample_manifest.json").read_text()
+            (WITHDRAWN / "evidence/raw_dataset_sample_manifest.json").read_text()
         )
         freeze = json.loads(
-            (ROOT / "results/metrics/reproducibility_freeze_manifest.json").read_text()
+            (WITHDRAWN / "results/metrics/reproducibility_freeze_manifest.json").read_text()
         )
-        sample = ROOT / manifest["sample_file"]
+        sample = WITHDRAWN / "evidence" / Path(manifest["sample_file"]).name
         self.assertEqual(
             hashlib.sha256(sample.read_bytes()).hexdigest(), manifest["sample_sha256"]
         )
@@ -42,7 +43,7 @@ class ReviewerEvidenceTest(unittest.TestCase):
 
     def test_eleven_occupancy_definitions_match_source_and_config(self):
         table = pd.read_csv(
-            ROOT / "results/tables/occupancy_ablation_feature_definition.csv"
+            ROOT / "results/full_recording/tables/occupancy_ablation_feature_definition.csv"
         )
         occupancy = table.loc[
             table["occupancy_feature"].astype(str).str.lower().eq("true")

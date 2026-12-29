@@ -1,0 +1,19 @@
+metrik,nilai,satuan,keterangan
+nama_file,sensor_data_block0.csv,,Nama file sumber; path lokal tidak dipublikasikan
+sha256,4a8dca3461fbc3cd7a75c3a4a9b8da1bab65ceb6de4e443fbde79751ed56c182,,Checksum file sumber
+jumlah_record,92160,baris,Tidak termasuk header
+jumlah_kolom,8,kolom,Schema CSV yang divalidasi
+waktu_awal_utc,2026-02-23T23:14:43.896301Z,UTC,Minimum timestamp setelah interpretasi UTC
+waktu_akhir_utc,2026-02-28T00:25:55.205498Z,UTC,Maksimum timestamp setelah interpretasi UTC
+durasi_observasi_detik,349871.309197,detik,Waktu akhir dikurangi waktu awal
+durasi_observasi_hari,4.04943644903935,hari,Durasi detik dibagi 86.400
+jumlah_device,1,device,DeviceID unik non-kosong
+jumlah_timestamp_valid,92160,baris,Timestamp yang dapat diparse
+jumlah_timestamp_unik,92160,timestamp,Setelah normalisasi UTC
+interval_minimum_detik,0.094946,detik,Interval berurutan setelah pengurutan
+interval_p25_detik,3.465415,detik,Kuantil linear
+interval_median_detik,3.525192,detik,Kuantil linear
+interval_p75_detik,3.5790865,detik,Kuantil linear
+interval_maksimum_detik,1747.161592,detik,Interval berurutan setelah pengurutan
+ambang_gap_detik,60,detik,Dari konfigurasi Tahap 2
+jumlah_gap,8,gap,Interval yang lebih besar dari ambang

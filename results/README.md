@@ -1,15 +1,36 @@
-# Hasil yang dihasilkan kode
+# Results of the primary analysis
 
-Direktori ini berisi artefak yang dibuat oleh pipeline penelitian.
+Every file here is written by [`scripts/run_primary_pipeline.sh`](../scripts/run_primary_pipeline.sh) from the source workbook; nothing is edited by hand. The per-minute grid and the canonical CSV (`processed/`) and the CLI logs (`logs/`) are not published because they contain the full recording or local paths.
 
-- `tables/`: ringkasan data, modeling, canonical state, dan decision-support scenario.
-- `metrics/`: metrik validation/test, prediksi test, dan execution manifest.
-- `figures/`: figure diagnostik forecasting, occupancy ablation, dan decision support.
+| Folder | Input | Period | Train / validation / test samples |
+| --- | --- | --- | --- |
+| [`full_recording/`](full_recording/) | All 92,160 workbook rows, unmodified | 2026-05-19 17:10 – 05-23 18:22 UTC | 3,932 / 701 / 784 |
+| [`camera_active_period/`](camera_active_period/) | 24,809 rows from the first camera reading onward | 2026-05-22 17:11 – 05-23 18:22 UTC | 964 / 196 / 136 |
 
-Nilai tidak ditulis manual. Semua artefak Tahap 3 dapat dibuat ulang dengan CLI forecasting dan konfigurasi yang dicatat.
+`full_recording/` holds the main results. `camera_active_period/` checks whether occupancy can be evaluated once the camera was running; see [data preparation](../docs/data_preparation.md) for why it is a separate run.
 
-Tahap 4 menambahkan control-versus-treatment occupancy ablation, paired predictions, error per occupancy level, fair-ablation checks, dan moving-block bootstrap. Notebook hanya membaca artefak resmi tersebut atau memanggil pipeline untuk meregenerasinya.
+## Where to find each result
 
-Tahap 5 menambahkan evaluasi empiris Canonical Twin State: schema conformity, source-to-state mapping, completeness yang dipisahkan berdasarkan kategori, temporal integrity, data-quality behavior, preservasi nilai, dan determinisme. Evaluasi ini tidak menjalankan forecasting.
+| Result | File (in each folder) |
+| --- | --- |
+| Data preparation audits | `metrics/workbook_conversion_audit.json`, `metrics/camera_mask_audit.json` (full recording only) |
+| Dataset profile, schema, quality | `tables/dataset_summary.csv`, `column_schema.csv`, `data_quality_summary.csv`, `missing_values.csv`, `range_validation.csv`, `temporal_gaps.csv` |
+| Canonical twin state | `tables/canonical_state_evaluation.csv`, `canonical_field_mapping.csv`, `digital_twin_data_quality.csv`, `metrics/canonical_state_evaluation_manifest.json` |
+| Modeling dataset and split | `tables/modeling_dataset_summary.csv`, `sample_exclusion_summary.csv`, `temporal_split.csv`, `feature_definition.csv` |
+| Forecasting vs persistence | `metrics/forecast_metrics.csv`, `tables/baseline_model_comparison.csv`, `metrics/test_predictions.csv`, `metrics/forecast_run_manifest.json` |
+| Occupancy ablation | `metrics/occupancy_ablation_metrics.csv`, `occupancy_ablation_bootstrap.csv`, `occupancy_ablation_test_predictions.csv`, `tables/fair_ablation_check.csv`, `occupancy_level_error.csv` |
+| Decision support | `tables/decision_support_rule_summary.csv`, `decision_support_scenarios.csv`, `decision_support_consistency.csv`, `metrics/decision_support_manifest.json` |
+| Figures | `figures/*.png` |
 
-Tahap 6 menambahkan trace recommendation per sample, ringkasan rule, consistency check, manifest, serta tiga figure informatif. Pipeline menggunakan prediksi test Tahap 4 tanpa melatih ulang model. Hasil merupakan evaluasi skenario dan bukan pengukuran energy saving atau outcome intervensi.
+## Summary
+
+| Test-set result | Full recording | Camera-active period |
+| --- | ---: | ---: |
+| Persistence MAE (W) | **1.255** | **0.958** |
+| Ridge, non-occupancy MAE (W) | 1.955 | 1.086 |
+| Ridge, with occupancy MAE (W) | 1.955 | 1.086 |
+| Ridge, power history only MAE (W) | 2.555 | 1.036 |
+| Occupancy values in training data | 0 only | 3 only |
+| Active recommendations | 304 of 784 (all `DS-RULE-003`) | 8 of 136 (all `DS-RULE-002`) |
+
+In both runs the occupancy model equals its control to within 10⁻¹³ W because occupancy is constant in the training data, so the bootstrap interval of the MAE difference is degenerate. The configured bootstrap block (1,440 samples) is capped at the test-set length in both runs.

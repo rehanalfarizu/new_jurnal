@@ -86,7 +86,7 @@ class NotebookEngineeringTest(unittest.TestCase):
 
     def engineering_namespace(self, document, recompute=False):
         notebook = json.loads(
-            (ROOT / "notebooks/00_complete_research_workflow.ipynb").read_text()
+            (ROOT / "withdrawn/replay_v1/notebooks/00_complete_research_workflow.ipynb").read_text()
         )
         source = next(
             "".join(cell["source"]) for cell in notebook["cells"]

@@ -6,7 +6,7 @@ Implementasi executable berada di [`src/twin_state/canonical.py`](../src/twin_st
 
 ```yaml
 schema_version: 1.0.0-research
-timestamp_utc: 2026-02-23T23:14:43.896301Z
+timestamp_utc: 2026-05-19T17:10:55.418478Z
 room_id: unresolved
 device_id: RASPBERRY_PI_GATEWAY_001
 environment:
@@ -17,20 +17,21 @@ electrical:
   current_a: 2.2
   power_w: 484.0
 occupancy:
-  count: 0
+  count: null
 data_quality:
-  valid: true
+  valid: false
   staleness_seconds: null
   flags:
     - room_id_unresolved
+    - missing_occupancy_count
 provenance:
-  source_file_sha256: ca7831a188a191edbf82a673fac90dbb875b5095986ed07699c02530f2a02a0e
+  source_file_sha256: e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1
   source_row_number: 2
-  source_timestamp_text: "2026-02-23 23:14:43.896301"
-  timestamp_policy: localized_naive_as_utc
+  source_timestamp_text: "2026-05-19T17:10:55.4184785Z"
+  timestamp_policy: converted_offset_to_utc
 ```
 
-Contoh tersebut menunjukkan bentuk data. `room_id: unresolved` adalah penanda eksplisit bahwa identitas ruang tidak tersedia pada CSV, bukan nama ruang yang dibuat-buat.
+Contoh tersebut adalah keluaran transformer untuk baris pertama workbook sumber. Sel `Jumlah Orang` pada baris itu kosong, sehingga `occupancy.count` bernilai `null` dan diberi flag `missing_occupancy_count`; nilai kosong tidak diubah menjadi nol. `room_id: unresolved` adalah penanda eksplisit bahwa identitas ruang tidak tersedia pada CSV, bukan nama ruang yang dibuat-buat.
 
 ## Aturan field
 
@@ -80,7 +81,7 @@ Pipeline `src.twin_state.evaluation` menggunakan transformer yang sama terhadap 
 
 Hasil aktual dan denominator tersedia pada:
 
-- `results/tables/canonical_state_evaluation.csv`;
-- `results/tables/canonical_field_mapping.csv`;
-- `results/tables/digital_twin_data_quality.csv`;
-- `results/metrics/canonical_state_evaluation_manifest.json`.
+- `results/full_recording/tables/canonical_state_evaluation.csv`;
+- `results/full_recording/tables/canonical_field_mapping.csv`;
+- `results/full_recording/tables/digital_twin_data_quality.csv`;
+- `results/full_recording/metrics/canonical_state_evaluation_manifest.json`.

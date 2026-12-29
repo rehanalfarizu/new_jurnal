@@ -1,0 +1,123 @@
+{
+  "stage": 6,
+  "evaluation_name": "Decision-Support Scenario Evaluation",
+  "generated_at_utc": "2026-12-29T13:50:33.177578+00:00",
+  "source_scope": "official_stage_4_test_predictions_joined_to_stage_3_modeling_state",
+  "forecast_model_retrained": false,
+  "forecast_model": "occupancy_multivariate_ridge",
+  "forecast_horizon_minutes": 30,
+  "forecast_delta_definition": "forecast_power_30m_w - current_power_w",
+  "input_files": {
+    "predictions": "results/camera_active_period/metrics/occupancy_ablation_test_predictions.csv",
+    "modeling_state": "results/camera_active_period/processed/modeling_1min.csv",
+    "experiment_config": "configs/experiment.yaml",
+    "decision_support_config": "configs/decision_support.yaml",
+    "device_summary": "results/camera_active_period/tables/device_summary.csv",
+    "stage_4_manifest": "results/camera_active_period/metrics/occupancy_ablation_manifest.json",
+    "stage_5_manifest": "results/camera_active_period/metrics/canonical_state_evaluation_manifest.json"
+  },
+  "input_sha256": {
+    "predictions": "3913e1aa12c0fbff52e28da29039c435ce1e1d01ae56d018a7d329dcfe2c3c31",
+    "modeling_state": "80fe522774df44908c37bb0a926c0fb00deff69891d8b5e2c825df85bf6fd3c8",
+    "experiment_config": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
+    "decision_support_config": "55cf27171bffeaac7164c6d8c5e744580c1d0e39d6cdfdf55c9d08b16f970ab3",
+    "device_summary": "09a6f6322bf2b2336101cab912ac57740352dfdd8074dbd5406d424a40bce253",
+    "stage_4_manifest": "463fa7e99beb3b74c764b8f0aef3349cde61676a13254710ac468d0f0895a3f3",
+    "stage_5_manifest": "f879a2cab1301c368ab5d859f7fd25afc38031556cba1449b5cceda06ca6f102"
+  },
+  "output_sha256": {
+    "scenarios": "8af8812854acac66e71da1c6eabc2306a53287d27ae099cbb5eb226356e5c35e",
+    "rule_summary": "05ebdb1656379e9970bcd1a4976cd2f3efdf91693e19b3c5bddbbce671751e30",
+    "consistency": "c0bd3cdca2c22f823c2d32421edf1ab102c2f0dae4b57ff8bf5b19a246cc6d04",
+    "figures": {
+      "results/camera_active_period/figures/decision_support_rule_frequency.png": "74946591486eeb4b5973e55f60d1f555c3acd505ca86c20d2cc2e3496f611fc2",
+      "results/camera_active_period/figures/decision_support_occupancy_distribution.png": "f9af06696b573cbadf266105ca71507869eb030264c0cc59ea40ade5328f6fd5",
+      "results/camera_active_period/figures/decision_support_forecast_delta.png": "186dc85a561baca27e569450e8d49266c45022fc2772db8c0902dd6c1698ab23"
+    }
+  },
+  "code_sha256": {
+    "src/decision_support/engine.py": "f3f71601575058c9f19be085eec0770f6be051f0b03252a3307df7e6e0a453a3",
+    "src/decision_support/evaluation.py": "c19c15e4b841ca677fe9f1b68c47d9013e16a552f611aea568ecf38af0c7eb14"
+  },
+  "git_commit": "9298a93c942585e7d0a22c77c4dc82150600bf97",
+  "working_tree_dirty": true,
+  "input_alignment": {
+    "prediction_rows": 136,
+    "state_rows": 1512,
+    "merged_rows": 136,
+    "unmatched_state_rows": 0,
+    "occupancy_mismatch_rows": 0,
+    "prediction_duplicate_timestamps": 0,
+    "state_duplicate_timestamps": 0,
+    "missing_required_input_values": 0,
+    "device_id": "RASPBERRY_PI_GATEWAY_001",
+    "device_resolution": "single_device_from_stage_2_summary",
+    "room_id": "unresolved",
+    "room_resolution": "unresolved_preserved_from_experiment_config",
+    "schema_version": "1.0.0-research"
+  },
+  "raw_dataset_checksum_consistent_between_stage_4_and_stage_5": true,
+  "summary": {
+    "evaluated_sample_count": 136,
+    "recommendation_count": 136,
+    "active_recommendation_sample_count": 8,
+    "recommendation_coverage": 0.058823529411764705,
+    "no_action_count": 128,
+    "invalid_input_count": 0,
+    "multiple_recommendation_sample_count": 0,
+    "contradictory_recommendation_count": 0,
+    "determinism_failure_count": 0,
+    "all_consistency_checks_passed": true,
+    "recommendation_count_by_rule": {
+      "DS-RULE-000": 0,
+      "DS-RULE-001": 0,
+      "DS-RULE-002": 8,
+      "DS-RULE-003": 0,
+      "DS-RULE-004": 128
+    },
+    "evaluation_start_timestamp_utc": "2026-05-23T14:35:00Z",
+    "evaluation_end_timestamp_utc": "2026-05-23T17:52:00Z"
+  },
+  "occupancy_distribution": {
+    "3": {
+      "sample_count": 50,
+      "samples_with_active_recommendation": 7,
+      "no_action_count": 43,
+      "recommendation_count": 50
+    },
+    "5": {
+      "sample_count": 86,
+      "samples_with_active_recommendation": 1,
+      "no_action_count": 85,
+      "recommendation_count": 86
+    }
+  },
+  "time_period_distribution_utc": {
+    "afternoon": {
+      "sample_count": 136,
+      "samples_with_active_recommendation": 8,
+      "no_action_count": 128,
+      "recommendation_count": 136
+    }
+  },
+  "threshold_interpretation": "Semua threshold numerik rule operasional adalah declared research scenario threshold, bukan safety limit atau validated comfort standard.",
+  "limitations": [
+    "Recommendation belum diuji terhadap tindakan manusia.",
+    "Tidak tersedia data accept/reject recommendation.",
+    "Tidak tersedia measured post-recommendation energy outcome.",
+    "Tidak dilakukan causal evaluation.",
+    "Threshold belum mempunyai basis literatur dan diperlakukan sebagai declared research scenario threshold.",
+    "Sistem tidak melakukan autonomous control."
+  ],
+  "official_outputs": {
+    "scenarios": "results/camera_active_period/tables/decision_support_scenarios.csv",
+    "rule_summary": "results/camera_active_period/tables/decision_support_rule_summary.csv",
+    "consistency": "results/camera_active_period/tables/decision_support_consistency.csv",
+    "manifest": "results/camera_active_period/metrics/decision_support_manifest.json",
+    "figures": [
+      "results/camera_active_period/figures/decision_support_rule_frequency.png",
+      "results/camera_active_period/figures/decision_support_occupancy_distribution.png",
+      "results/camera_active_period/figures/decision_support_forecast_delta.png"
+    ]
+  }
+}

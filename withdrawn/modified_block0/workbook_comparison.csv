@@ -1,0 +1,8 @@
+column,rows_compared,rows_differing,workbook_value_zero,workbook_value_empty,workbook_value_other,note
+Timestamp,92160,92160,,,,shift 84 days 17:56:12 in 92160 rows
+Suhu (C),92160,2,1,0,1,
+Kelembaban (%),92160,2,2,0,0,
+Tegangan (V),92160,2811,2811,0,0,
+Arus (A),92160,1178,1178,0,0,
+Daya (W),92160,2812,2812,0,0,
+Jumlah Orang,92160,79280,62698,2,16580,

@@ -2,7 +2,7 @@ status: stage_4_occupancy_ablation
 random_seed: 42
 
 data:
-  raw_path: data/raw/sensor_data.csv
+  raw_path: data/source/sensor_data_workbook.csv
   timestamp_column: Timestamp
   source_timezone: UTC
   source_timezone_evidence: verified_system_provenance_and_stage_1_audit

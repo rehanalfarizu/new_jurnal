@@ -37,7 +37,7 @@ Baseline historical power menggunakan:
 - representasi siklik waktu dalam hari dan hari dalam minggu; serta
 - indikator weekend.
 
-Model non-occupancy multivariate menambahkan current-minute temperature, humidity, voltage, dan current. Rolling feature mencakup t dan waktu sebelumnya saja. Definisi offset sumber setiap feature tercatat pada `configs/features.yaml` dan `results/tables/feature_definition.csv`.
+Model non-occupancy multivariate menambahkan current-minute temperature, humidity, voltage, dan current. Rolling feature mencakup t dan waktu sebelumnya saja. Definisi offset sumber setiap feature tercatat pada `configs/features.yaml` dan `results/full_recording/tables/feature_definition.csv`.
 
 Occupancy tidak digunakan sebagai feature atau untuk menentukan label pada Tahap 3.
 

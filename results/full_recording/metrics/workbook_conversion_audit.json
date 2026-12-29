@@ -1,0 +1,38 @@
+{
+  "source_workbook": "sensor_data_export_2026-05-17_to_2026-05-23.xlsx",
+  "source_sha256": "dd8b5028eda7bca0265da4ada881e1ed1f1ec84afb6b6f0a33cd82f9984f4d29",
+  "output_csv": "sensor_data_workbook.csv",
+  "output_sha256": "e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1",
+  "data_rows": 92160,
+  "header": [
+    "Timestamp",
+    "DeviceID",
+    "Suhu (C)",
+    "Kelembaban (%)",
+    "Tegangan (V)",
+    "Arus (A)",
+    "Daya (W)",
+    "Jumlah Orang"
+  ],
+  "empty_cells_per_column": {
+    "Timestamp": 0,
+    "DeviceID": 0,
+    "Suhu (C)": 0,
+    "Kelembaban (%)": 0,
+    "Tegangan (V)": 0,
+    "Arus (A)": 0,
+    "Daya (W)": 0,
+    "Jumlah Orang": 2
+  },
+  "zero_cells_per_column": {
+    "Timestamp": 0,
+    "DeviceID": 0,
+    "Suhu (C)": 1,
+    "Kelembaban (%)": 2,
+    "Tegangan (V)": 2811,
+    "Arus (A)": 1178,
+    "Daya (W)": 2812,
+    "Jumlah Orang": 67349
+  },
+  "transformation": "verbatim cell text; empty cells kept empty; no sort, fill, shift or filter"
+}

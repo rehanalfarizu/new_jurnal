@@ -1,0 +1,153 @@
+{
+  "stage": 6,
+  "evaluation_name": "Decision-Support Scenario Evaluation",
+  "generated_at_utc": "2026-11-30T12:41:57.585051+00:00",
+  "source_scope": "official_stage_4_test_predictions_joined_to_stage_3_modeling_state",
+  "forecast_model_retrained": false,
+  "forecast_model": "occupancy_multivariate_ridge",
+  "forecast_horizon_minutes": 30,
+  "forecast_delta_definition": "forecast_power_30m_w - current_power_w",
+  "input_files": {
+    "predictions": "eksperimen_4hari/results/metrics/occupancy_ablation_test_predictions.csv",
+    "modeling_state": "eksperimen_4hari/results/processed/modeling_1min.csv",
+    "experiment_config": "eksperimen_4hari/configs/experiment.yaml",
+    "decision_support_config": "eksperimen_4hari/configs/decision_support.yaml",
+    "device_summary": "eksperimen_4hari/results/tables/device_summary.csv",
+    "stage_4_manifest": "eksperimen_4hari/results/metrics/occupancy_ablation_manifest.json",
+    "stage_5_manifest": "eksperimen_4hari/results/metrics/canonical_state_evaluation_manifest.json"
+  },
+  "input_sha256": {
+    "predictions": "7b16154a3765c531124967342e06621e512ba93ece743bed9ccad3074f0662af",
+    "modeling_state": "57043e799472f1c29926816d277c03f2146c87dbab136337397035b195200826",
+    "experiment_config": "834d5211670a751902e98d7281e30a5187d9bf834a07cbe658bb311e17281715",
+    "decision_support_config": "91f33703a066cc75e4871da2d7334c867bbf836b6c49e46c57765d6c89838409",
+    "device_summary": "dfa21e4c2b4a01425410ccbd30d8811ad2efdd13bf0fa0ccc3683adfacfb0c8b",
+    "stage_4_manifest": "3205996c1d7de424fcbe5e9fdcedb3bdd09f321639cfd388799eefc8fcbda53d",
+    "stage_5_manifest": "9b542b56c12a21fd5e88b87fa753bcd8cf437fa321bf22e79eeee96e42b2bc60"
+  },
+  "output_sha256": {
+    "scenarios": "d20e8773cf5005459b95a41583bd2dc5e38fc6afab7f476e137049da4040023f",
+    "rule_summary": "cdf687d7772f79ff848b3238f680bd5ff5245fa072a73733e32387ce1e29b3f0",
+    "consistency": "6fd052a3f3d26078b681c2af0e310028ac69e17729d0d71165af00439216e881",
+    "figures": {
+      "eksperimen_4hari/results/figures/decision_support_rule_frequency.png": "cbd5f47aca9114154fdbf5132f948d64b5c50a37fd4a4552b17cbdf3fe9f2c6e",
+      "eksperimen_4hari/results/figures/decision_support_occupancy_distribution.png": "2507ac7ff03ecea56d35d05d46a19c9e57299db9b22238908af3c820d75797e3",
+      "eksperimen_4hari/results/figures/decision_support_forecast_delta.png": "a682d724c2e638d27043c3b938f586de0c3bb4da76e4396ccdbd35f807effab0"
+    }
+  },
+  "code_sha256": {
+    "src/decision_support/engine.py": "f3f71601575058c9f19be085eec0770f6be051f0b03252a3307df7e6e0a453a3",
+    "src/decision_support/evaluation.py": "c19c15e4b841ca677fe9f1b68c47d9013e16a552f611aea568ecf38af0c7eb14"
+  },
+  "git_commit": "8aa5103f4e7f84a1bffae7bdb83863f174e76989",
+  "working_tree_dirty": true,
+  "input_alignment": {
+    "prediction_rows": 783,
+    "state_rows": 5832,
+    "merged_rows": 783,
+    "unmatched_state_rows": 0,
+    "occupancy_mismatch_rows": 0,
+    "prediction_duplicate_timestamps": 0,
+    "state_duplicate_timestamps": 0,
+    "missing_required_input_values": 0,
+    "device_id": "RASPBERRY_PI_GATEWAY_001",
+    "device_resolution": "single_device_from_stage_2_summary",
+    "room_id": "unresolved",
+    "room_resolution": "unresolved_preserved_from_experiment_config",
+    "schema_version": "1.0.0-research"
+  },
+  "raw_dataset_checksum_consistent_between_stage_4_and_stage_5": true,
+  "summary": {
+    "evaluated_sample_count": 783,
+    "recommendation_count": 783,
+    "active_recommendation_sample_count": 305,
+    "recommendation_coverage": 0.3895274584929757,
+    "no_action_count": 478,
+    "invalid_input_count": 0,
+    "multiple_recommendation_sample_count": 0,
+    "contradictory_recommendation_count": 0,
+    "determinism_failure_count": 0,
+    "all_consistency_checks_passed": true,
+    "recommendation_count_by_rule": {
+      "DS-RULE-000": 0,
+      "DS-RULE-001": 0,
+      "DS-RULE-002": 0,
+      "DS-RULE-003": 305,
+      "DS-RULE-004": 478
+    },
+    "evaluation_start_timestamp_utc": "2026-02-27T09:50:00Z",
+    "evaluation_end_timestamp_utc": "2026-02-27T23:55:00Z"
+  },
+  "occupancy_distribution": {
+    "1": {
+      "sample_count": 60,
+      "samples_with_active_recommendation": 45,
+      "no_action_count": 15,
+      "recommendation_count": 60
+    },
+    "2": {
+      "sample_count": 120,
+      "samples_with_active_recommendation": 45,
+      "no_action_count": 75,
+      "recommendation_count": 120
+    },
+    "3": {
+      "sample_count": 240,
+      "samples_with_active_recommendation": 82,
+      "no_action_count": 158,
+      "recommendation_count": 240
+    },
+    "4": {
+      "sample_count": 205,
+      "samples_with_active_recommendation": 73,
+      "no_action_count": 132,
+      "recommendation_count": 205
+    },
+    "5": {
+      "sample_count": 158,
+      "samples_with_active_recommendation": 60,
+      "no_action_count": 98,
+      "recommendation_count": 158
+    }
+  },
+  "time_period_distribution_utc": {
+    "morning": {
+      "sample_count": 130,
+      "samples_with_active_recommendation": 130,
+      "no_action_count": 0,
+      "recommendation_count": 130
+    },
+    "afternoon": {
+      "sample_count": 360,
+      "samples_with_active_recommendation": 175,
+      "no_action_count": 185,
+      "recommendation_count": 360
+    },
+    "evening": {
+      "sample_count": 293,
+      "samples_with_active_recommendation": 0,
+      "no_action_count": 293,
+      "recommendation_count": 293
+    }
+  },
+  "threshold_interpretation": "Semua threshold numerik rule operasional adalah declared research scenario threshold, bukan safety limit atau validated comfort standard.",
+  "limitations": [
+    "Recommendation belum diuji terhadap tindakan manusia.",
+    "Tidak tersedia data accept/reject recommendation.",
+    "Tidak tersedia measured post-recommendation energy outcome.",
+    "Tidak dilakukan causal evaluation.",
+    "Threshold belum mempunyai basis literatur dan diperlakukan sebagai declared research scenario threshold.",
+    "Sistem tidak melakukan autonomous control."
+  ],
+  "official_outputs": {
+    "scenarios": "eksperimen_4hari/results/tables/decision_support_scenarios.csv",
+    "rule_summary": "eksperimen_4hari/results/tables/decision_support_rule_summary.csv",
+    "consistency": "eksperimen_4hari/results/tables/decision_support_consistency.csv",
+    "manifest": "eksperimen_4hari/results/metrics/decision_support_manifest.json",
+    "figures": [
+      "eksperimen_4hari/results/figures/decision_support_rule_frequency.png",
+      "eksperimen_4hari/results/figures/decision_support_occupancy_distribution.png",
+      "eksperimen_4hari/results/figures/decision_support_forecast_delta.png"
+    ]
+  }
+}

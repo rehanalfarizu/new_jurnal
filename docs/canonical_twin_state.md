@@ -6,32 +6,32 @@ Implementasi executable berada di [`src/twin_state/canonical.py`](../src/twin_st
 
 ```yaml
 schema_version: 1.0.0-research
-timestamp_utc: 2026-05-19T17:10:55.418478Z
+timestamp_utc: '2026-05-19T17:40:02.580071Z'
 room_id: unresolved
 device_id: RASPBERRY_PI_GATEWAY_001
 environment:
-  temperature_c: 27.5
-  humidity_percent: 65.0
+  temperature_c: 29.8
+  humidity_percent: 82.0
 electrical:
-  voltage_v: 220.0
-  current_a: 2.2
-  power_w: 484.0
+  voltage_v: 0.0
+  current_a: 0.0
+  power_w: 0.0
 occupancy:
   count: null
 data_quality:
   valid: false
   staleness_seconds: null
   flags:
-    - room_id_unresolved
-    - missing_occupancy_count
+  - room_id_unresolved
+  - missing_occupancy_count
 provenance:
-  source_file_sha256: e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1
+  source_file_sha256: f15b649397bd7a7387156f5f5f8b5f10307e99582d30d012a9003db9b74dd679
   source_row_number: 2
-  source_timestamp_text: "2026-05-19T17:10:55.4184785Z"
+  source_timestamp_text: '2026-05-19T17:40:02.5800711Z'
   timestamp_policy: converted_offset_to_utc
 ```
 
-Contoh tersebut adalah keluaran transformer untuk baris pertama workbook sumber. Sel `Jumlah Orang` pada baris itu kosong, sehingga `occupancy.count` bernilai `null` dan diberi flag `missing_occupancy_count`; nilai kosong tidak diubah menjadi nol. `room_id: unresolved` adalah penanda eksplisit bahwa identitas ruang tidak tersedia pada CSV, bukan nama ruang yang dibuat-buat.
+Contoh tersebut adalah keluaran transformer untuk baris pertama data yang dianalisis (baris pertama workbook setelah dua pesan uji dikeluarkan). Sel `Jumlah Orang` pada baris itu kosong, sehingga `occupancy.count` bernilai `null` dan diberi flag `missing_occupancy_count`; nilai kosong tidak diubah menjadi nol. `room_id: unresolved` adalah penanda eksplisit bahwa identitas ruang tidak tersedia pada CSV, bukan nama ruang yang dibuat-buat.
 
 ## Aturan field
 

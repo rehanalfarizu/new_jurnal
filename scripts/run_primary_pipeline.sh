@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Primary analysis: source workbook -> CSV -> camera mask -> stages 2-6.
+# Primary analysis: source workbook -> CSV -> test messages removed -> camera mask -> stages 2-6.
 #
 #   bash scripts/run_primary_pipeline.sh <path/to/source_workbook.xlsx>
 #
@@ -10,6 +10,7 @@
 #   data/source/                      private CSVs (git-ignored)
 #   results/full_recording/           whole recording (19-23 May 2026)
 #   results/camera_active_period/     rows from the first camera reading onward
+#   results/sensitivity_with_test_messages/  full recording with the 2 test messages kept
 set -euo pipefail
 
 WORKBOOK="${1:?usage: run_primary_pipeline.sh <source_workbook.xlsx>}"
@@ -25,8 +26,12 @@ echo "[Prep 1] workbook -> CSV (verbatim cell text)"
 "$PY" scripts/xlsx_to_csv.py "$WORKBOOK" "$D/sensor_data_workbook.csv" \
   results/full_recording/metrics/workbook_conversion_audit.json > /dev/null
 
-echo "[Prep 2] occupancy -> missing while the camera was not running"
-"$PY" scripts/mask_camera_inactive.py "$D/sensor_data_workbook.csv" \
+echo "[Prep 2] remove the manual test messages"
+"$PY" scripts/remove_test_messages.py "$D/sensor_data_workbook.csv" "$D/sensor_data_clean.csv" \
+  results/full_recording/metrics/test_message_audit.json > /dev/null
+
+echo "[Prep 3] occupancy -> missing while the camera was not running"
+"$PY" scripts/mask_camera_inactive.py "$D/sensor_data_clean.csv" \
   "$D/sensor_data_workbook_masked.csv" "$D/sensor_data_camera_window.csv" \
   results/full_recording/metrics/camera_mask_audit.json > /dev/null
 
@@ -69,10 +74,13 @@ run_stages() {
 }
 
 echo "[Full recording]"
-run_stages "$D/sensor_data_workbook.csv" results/full_recording
+run_stages "$D/sensor_data_clean.csv" results/full_recording
 
 echo "[Camera-active period]"
 run_stages "$D/sensor_data_camera_window.csv" results/camera_active_period
+
+echo "[Sensitivity] full recording with the test messages kept"
+run_stages "$D/sensor_data_workbook.csv" results/sensitivity_with_test_messages
 
 echo "[Paper] figures and tables"
 "$PY" -m scripts.make_paper_figures_tables > /dev/null

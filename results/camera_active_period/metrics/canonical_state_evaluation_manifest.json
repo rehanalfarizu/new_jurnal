@@ -1,21 +1,21 @@
 {
   "stage": 5,
-  "generated_at_utc": "2026-12-29T13:50:30.579144+00:00",
+  "generated_at_utc": "2026-12-29T15:19:35.208823+00:00",
   "input_file": "sensor_data_camera_window.csv",
-  "input_sha256": "49752325c33eea676ac13406e20a0096ab8e0b56a2017bd5b948a3b47a8ddbbd",
+  "input_sha256": "fe7c98997b43ad8897384df9acc9bc261f981df248b5a3aec677a6833e4fcb58",
   "config_sha256": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
   "code_sha256": {
     "src/twin_state/evaluation.py": "786aaf3d65d65725a166c008a6dbb5dbb3c0c6998d60790acdfd4c7a8348f0b6",
     "src/twin_state/canonical.py": "403e16a1bb4a4e51398fc6a34543700bc46969871d06ea6b70b9be142d2b8694"
   },
-  "git_commit": "9298a93c942585e7d0a22c77c4dc82150600bf97",
+  "git_commit": "97ced7ac08959e129a2c950b481223e818b304a6",
   "working_tree_dirty": true,
   "schema_version": "1.0.0-research",
   "summary": {
-    "total_raw_records_evaluated": 24809,
-    "successful_canonical_transformations": 24809,
+    "total_raw_records_evaluated": 24808,
+    "successful_canonical_transformations": 24808,
     "failed_canonical_transformations": 0,
-    "schema_conforming_records": 24809,
+    "schema_conforming_records": 24808,
     "schema_conformity_rate": 1.0,
     "required_field_completeness_rate": 1.0,
     "data_type_validity_rate": 1.0,
@@ -26,12 +26,12 @@
     "non_monotonic_source_pairs": 0,
     "duplicate_timestamp_rows": 0,
     "temporal_gaps": 2,
-    "room_id_unresolved_records": 24809,
-    "staleness_unavailable_records": 24809
+    "room_id_unresolved_records": 24808,
+    "staleness_unavailable_records": 24808
   },
   "validation_counters": {
     "quality_flags": {
-      "room_id_unresolved": 24809
+      "room_id_unresolved": 24808
     },
     "schema_violations": {},
     "transformation_errors": {}

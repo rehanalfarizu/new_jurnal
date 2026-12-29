@@ -1,9 +1,9 @@
 Check,Result,Status
-Successful transformations,"92,160 / 92,160",pass
-Schema-conforming records,"92,160 / 92,160",pass
-Valid timestamps,"92,160 / 92,160",pass
-Non-null telemetry cells,"737,278 / 737,280",review
-Records without any quality flag,"92,158 / 92,160",review
-Value-preservation mismatches,"0 / 737,278",pass
+Successful transformations,"92,158 / 92,158",pass
+Schema-conforming records,"92,158 / 92,158",pass
+Valid timestamps,"92,158 / 92,158",pass
+Non-null telemetry cells,"737,263 / 737,264",review
+Records without any quality flag,"92,157 / 92,158",review
+Value-preservation mismatches,"0 / 737,263",pass
 Duplicate timestamp rows,0,pass
 Determinism failures (re-checked records),0 / 11,pass

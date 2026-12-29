@@ -8,7 +8,7 @@ Everything except the per-minute data is published in [results/](../results/READ
 
 - **Metrics from predictions.** `results/*/metrics/test_predictions.csv` and `occupancy_ablation_test_predictions.csv` contain every held-out prediction with its observed target, so MAE, RMSE and R² can be recomputed with any tool and compared with `forecast_metrics.csv` and `occupancy_ablation_metrics.csv`.
 - **Decision-support counts.** `results/*/tables/decision_support_scenarios.csv` lists each test sample with its inputs, triggered rule and threshold trace, so the counts in `decision_support_rule_summary.csv` can be recounted.
-- **Data preparation.** The audit files `workbook_conversion_audit.json` and `camera_mask_audit.json` record the rules, record counts and SHA-256 checksums of the workbook and of each derived CSV. The scripts that produced them are [`scripts/xlsx_to_csv.py`](../scripts/xlsx_to_csv.py) and [`scripts/mask_camera_inactive.py`](../scripts/mask_camera_inactive.py).
+- **Data preparation.** The audit files `workbook_conversion_audit.json`, `test_message_audit.json` and `camera_mask_audit.json` record the rules, record counts and SHA-256 checksums of the workbook and of each derived CSV. The scripts that produced them are [`scripts/xlsx_to_csv.py`](../scripts/xlsx_to_csv.py), [`scripts/remove_test_messages.py`](../scripts/remove_test_messages.py) and [`scripts/mask_camera_inactive.py`](../scripts/mask_camera_inactive.py).
 - **Code.** The unit tests check the transformation, feature, split, model and rule logic on synthetic data:
 
 ```bash

@@ -1,0 +1,40 @@
+{
+  "step": "remove_manual_test_messages",
+  "rule": "Rows the author identifies as manual test messages (sent with the supervising lecturer) are removed.",
+  "reason": "Not sensor readings: sent manually by the author and the supervising lecturer to test the system.",
+  "corroboration": [
+    "each listed timestamp occurs exactly once",
+    "the listed rows are exactly the rows with power >= 100 W",
+    "power = voltage x current exactly in each listed row"
+  ],
+  "rows_in": 92160,
+  "rows_removed": 2,
+  "rows_out": 92158,
+  "values_generated": 0,
+  "removed_rows": [
+    {
+      "Timestamp": "2026-05-19T17:10:55.4184785Z",
+      "DeviceID": "RASPBERRY_PI_GATEWAY_001",
+      "Suhu (C)": "27.5",
+      "Kelembaban (%)": "65",
+      "Tegangan (V)": "220",
+      "Arus (A)": "2.2",
+      "Daya (W)": "484",
+      "Jumlah Orang": "",
+      "note": "manual test message (author statement)"
+    },
+    {
+      "Timestamp": "2026-05-23T15:01:30.2009625Z",
+      "DeviceID": "RASPBERRY_PI_GATEWAY_001",
+      "Suhu (C)": "28",
+      "Kelembaban (%)": "70",
+      "Tegangan (V)": "220",
+      "Arus (A)": "0.5",
+      "Daya (W)": "110",
+      "Jumlah Orang": "1",
+      "note": "manual test message (author statement)"
+    }
+  ],
+  "input_sha256": "e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1",
+  "output_sha256": "f15b649397bd7a7387156f5f5f8b5f10307e99582d30d012a9003db9b74dd679"
+}

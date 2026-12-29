@@ -2,6 +2,6 @@ variable,q1,q3,iqr_lower_fence,iqr_upper_fence,di_bawah_fence,di_atas_fence,tota
 temperature_c,28.8,31.6,24.6,35.8,2,0,2,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
 humidity_percent,64,73,50.5,86.5,4846,0,4846,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
 voltage_v,221.7,231.9,206.4,247.2,3157,66,3223,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
-current_a,0.16,0.17,0.145,0.185,1916,1848,3764,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
-power_w,34.9,38.6,29.35,44.15,2913,22,2935,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
+current_a,0.16,0.17,0.145,0.185,1916,1846,3762,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
+power_w,34.9,38.6,29.35,44.15,2913,20,2933,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan
 occupancy_count,0,3,-4.5,7.5,0,0,0,indikator_eksploratif_bukan_error_otomatis,dipertahankan_dan_dilaporkan

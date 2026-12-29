@@ -180,20 +180,23 @@ def figure_2() -> None:
     y = stack(top - 3, [
         (52, ["Historical Smart-Room Telemetry", "source workbook export (.xlsx), 92,160 rows"], True, "white"),
         (60, ["Step 1  Verbatim CSV conversion", "cell text copied as stored; 0 values changed"], True, prep_fill),
-        (60, ["Step 2  Camera-active run only", "rows from first camera reading: 24,809; 0 generated"], True, prep_fill),
+        (60, ["Step 2  Manual test messages removed", "2 rows sent by the authors; 0 generated"], True, prep_fill),
+        (60, ["Step 3  Camera-active run only", "rows from first camera reading: 24,808; 0 generated"], True, prep_fill),
         (46, ["Data Validation & UTC Normalization"], False, "white"),
     ], blue)
     arrow(40, y, 40, y - GAP)
     arrow(73, y, 73, y - GAP)
     left = box(35.5, y - GAP, 34, ["Canonical-State", "Transformation"], blue)
     right = box(76.5, y - GAP, 34, ["One-Minute Modeling", "Preprocessing"], blue)
-    arrow(76.5, right, 76.5, right - GAP)
-    feature = box(76.5, right - GAP, 34, ["Feature & Target Construction", "Power(t + 30 min)"], blue)
+    elbow, feature_top = right - 2.2, right - 2.2 - GAP   # route the modeling branch back to the centre line
+    axis.plot([76.5, 76.5, CX], [right, elbow, elbow], color=INK, lw=1.1, zorder=4, solid_capstyle="butt")
+    arrow(CX, elbow, CX, feature_top)
+    feature = box(CX, feature_top, 52, ["Feature & Target Construction", "Power(t + 30 min)"], blue)
     lanes.append((top, feature - 3, "DATA\nPREPARATION", blue))
 
     # Lane 2 - forecasting experiment
     top = feature - 3
-    arrow(76.5, feature, 76.5, top - 3)
+    arrow(CX, feature, CX, top - 3)
     y = stack(top - 3, [
         (52, ["Chronological Split", "Train 70% | Validation 15% | Test 15%"], True, "white"),
         (52, ["Power Forecasting Models", "Persistence Baseline", "Historical-Power Ridge",
@@ -436,12 +439,14 @@ def tables() -> dict[str, pd.DataFrame]:
     summary = pd.read_csv(FULL / "tables" / "dataset_summary.csv").set_index("metrik")["nilai"]
     conversion = json.loads((FULL / "metrics" / "workbook_conversion_audit.json").read_text())
     mask = json.loads((FULL / "metrics" / "camera_mask_audit.json").read_text())
+    tests = json.loads((FULL / "metrics" / "test_message_audit.json").read_text())
     out: dict[str, pd.DataFrame] = {}
 
     out["table1a_dataset"] = pd.DataFrame([
         ("Source", "Azure export workbook, one gateway (RASPBERRY_PI_GATEWAY_001), one monitored outlet"),
         ("Workbook SHA-256", conversion["source_sha256"]),
-        ("Records × columns", f"{int(summary['jumlah_record']):,} × {int(summary['jumlah_kolom'])}"),
+        ("Workbook records", f"{tests['rows_in']:,} ({tests['rows_removed']} manual test messages removed)"),
+        ("Records analyzed × columns", f"{int(summary['jumlah_record']):,} × {int(summary['jumlah_kolom'])}"),
         ("Period (UTC)", f"{summary['waktu_awal_utc'][:16].replace('T', ' ')} to {summary['waktu_akhir_utc'][:16].replace('T', ' ')}"),
         ("Duration", f"{float(summary['durasi_observasi_hari']):.2f} days"),
         ("Median sampling interval", f"{float(summary['interval_median_detik']):.2f} s"),
@@ -462,7 +467,10 @@ def tables() -> dict[str, pd.DataFrame]:
     out["table2a_preparation"] = pd.DataFrame([
         ("1. Workbook → CSV", "Copy every cell's text verbatim; empty cells stay empty", "Pipeline reads CSV",
          f"0 values changed ({conversion['data_rows']:,} rows in and out)"),
-        ("2. Camera mask", mask["rule"], mask["reason"],
+        ("2. Test messages", tests["rule"], tests["reason"],
+         f"{tests['rows_removed']} rows removed ({tests['rows_in']:,} in, {tests['rows_out']:,} out); "
+         f"{tests['values_generated']} generated"),
+        ("3. Camera mask (camera-active analysis)", mask["rule"], mask["reason"],
          f"{mask['records_masked']:,} occupancy values set to missing ({mask['masked_values_were_zero']:,} zeros, "
          f"{mask['masked_values_were_empty']} empty); {mask['values_generated']} generated"),
         ("Zero electrical values", "Kept as recorded", "Firmware sets power to 0 below 0.1 A or when a sensor is disconnected",

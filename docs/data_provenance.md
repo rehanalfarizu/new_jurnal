@@ -32,8 +32,9 @@ Physical Room
 | Historical Storage | Record gabungan disimpan sebagai histori | Struktur field sesuai ekspor CSV |
 | Workbook Export | Workbook ekspor Azure dengan delapan kolom, termasuk `Timestamp` ber-suffix `Z`. Menjadi sumber kedua cabang analisis. | Skema dan checksum diperiksa dari file. Query ekspor tidak tersedia. |
 | Verbatim CSV Conversion | `scripts/xlsx_to_csv.py` menyalin teks setiap sel apa adanya | 0 nilai berubah; audit di `results/full_recording/metrics/workbook_conversion_audit.json` |
-| Camera-Inactive Occupancy → Missing | Occupancy sebelum nilai non-zero pertama (2026-05-22 17:11:19 UTC) ditandai missing | 67.351 record; 0 nilai dibuat; audit di `results/full_recording/metrics/camera_mask_audit.json` |
-| UTC Normalization | Timestamp ber-suffix `Z` dikonversi ke UTC tanpa menggeser jam | Diterapkan oleh `parse_timestamp_utc`; seluruh 92.160 timestamp dapat diparse |
+| Manual Test Messages Removed | Dua pesan uji yang dikirim manual oleh penulis bersama dosen pembimbing dikeluarkan (`scripts/remove_test_messages.py`) | 2 record; 0 nilai dibuat; audit di `results/full_recording/metrics/test_message_audit.json` |
+| Camera-Inactive Occupancy → Missing | Occupancy sebelum nilai non-zero pertama (2026-05-22 17:11:19 UTC) ditandai missing (analisis periode kamera aktif) | 67.350 record; 0 nilai dibuat; audit di `results/full_recording/metrics/camera_mask_audit.json` |
+| UTC Normalization | Timestamp ber-suffix `Z` dikonversi ke UTC tanpa menggeser jam | Diterapkan oleh `parse_timestamp_utc`; seluruh 92.158 timestamp yang dianalisis dapat diparse |
 | Validation | Schema, tipe, missing, duplikasi, gap, range, dan outlier diperiksa | Dijalankan dan diuji di repository ini |
 | Canonical Twin State | Raw record dipetakan ke struktur canonical versi penelitian | Diimplementasikan di `src/twin_state/canonical.py` |
 

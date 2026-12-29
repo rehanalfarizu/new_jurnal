@@ -3,19 +3,23 @@
 This document lists every step between the Azure export workbook and the files the pipeline analyzes, with the rule, the reason and the number of records affected. It answers editor point 3. All counts come from the audit files written by the scripts:
 
 - [`workbook_conversion_audit.json`](../results/full_recording/metrics/workbook_conversion_audit.json)
+- [`test_message_audit.json`](../results/full_recording/metrics/test_message_audit.json)
 - [`camera_mask_audit.json`](../results/full_recording/metrics/camera_mask_audit.json)
 
 ```text
 Azure export workbook (.xlsx, 92,160 rows)
   │  Step 1  scripts/xlsx_to_csv.py          verbatim cell text, nothing changed
   ▼
-sensor_data_workbook.csv  ──────────────────────────────► full-recording analysis
-  │  Step 2  scripts/mask_camera_inactive.py  occupancy → missing while camera off
+sensor_data_workbook.csv  ──────────────────────────────► sensitivity check (test messages kept)
+  │  Step 2  scripts/remove_test_messages.py  2 manual test messages removed
+  ▼
+sensor_data_clean.csv  ─────────────────────────────────► full-recording analysis
+  │  Step 3  scripts/mask_camera_inactive.py  occupancy → missing while camera off
   ├─► sensor_data_workbook_masked.csv  (for inspection)
   └─► sensor_data_camera_window.csv  ───────────────────► camera-active-period analysis
-  │  Step 3  src/ pipeline (stages 2–6)      validation, one-minute grid, models, rules
+  │  Step 4  src/ pipeline (stages 2–6)      validation, one-minute grid, models, rules
   ▼
-results/full_recording/   results/camera_active_period/
+results/full_recording/   results/camera_active_period/   results/sensitivity_with_test_messages/
 ```
 
 ## Step 1 — Workbook to CSV
@@ -44,7 +48,26 @@ Values the workbook already contains and that are kept as recorded:
 
 **Zero electrical values are not changed.** The ESP32 firmware reports power as voltage × current and sets it to 0 when the current is below 0.1 A or a sensor is reported as disconnected, so a zero is what the measurement system recorded. The validation stage flags implausible values; it does not replace them.
 
-## Step 2 — Occupancy while the camera was not running
+## Step 2 — Manual test messages
+
+| | |
+| --- | --- |
+| Script | [`scripts/remove_test_messages.py`](../scripts/remove_test_messages.py) |
+| Rule | Rows the author identifies as manual test messages are removed. The two rows are listed by timestamp in the script. |
+| Reason | The author, together with the supervising lecturer, sent them manually to test the system. They are not sensor readings. The system has a manual-entry endpoint (`SaveSensorData`) that writes to the same table as the sensor data. |
+| Corroboration (checked by the script, which stops if any fails) | Each listed timestamp occurs exactly once; the listed rows are exactly the rows with power ≥ 100 W (every sensor reading is below 100 W); power = voltage × current exactly in each. |
+| Records affected | 2 rows removed: 92,160 in, 92,158 out. |
+| Values generated | 0 |
+| Other rows | Unchanged |
+
+| Timestamp (UTC) | V | A | W | °C | % | Persons | Neighbouring sensor readings |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 2026-05-19 17:10:55 | 220 | 2.2 | 484 | 27.5 | 65 | empty | first row; next row 29 min later |
+| 2026-05-23 15:01:30 | 220 | 0.5 | 110 | 28 | 70 | 1 | about 226 V, 0.16 A, 37 W, 30 °C, 74 %, 3 persons |
+
+The second row is the only occupancy value of 1 in the workbook. The run in `results/sensitivity_with_test_messages/` keeps both rows; no conclusion changes.
+
+## Step 3 — Occupancy while the camera was not running
 
 | | |
 | --- | --- |
@@ -52,24 +75,24 @@ Values the workbook already contains and that are kept as recorded:
 | Rule | Rows recorded before the first non-zero occupancy reading are treated as camera-inactive; their occupancy is set to missing. |
 | Cut-off | 2026-05-22 17:11:19.038 UTC (2026-05-23 00:11 WIB) |
 | Reason | The author confirms that the Raspberry Pi camera was not switched on before this time. The cloud ingestion code stores an absent camera block as 0 (`people_count \|\| 0`), so these zeros mean "no camera data", not "no people". |
-| Records affected | 67,351 occupancy values set to missing: 67,349 were 0 and 2 were already empty. No non-zero value was affected. |
+| Records affected | 67,350 occupancy values set to missing: 67,349 were 0 and 1 was already empty. No non-zero value was affected. |
 | Values generated | 0 |
 | Other columns | Unchanged |
 
-From the cut-off onward the workbook contains no zero occupancy: 21,613 readings of 3, 3,195 of 5 and 1 of 1 (24,809 rows).
+From the cut-off onward the data contain no zero occupancy: 21,613 readings of 3 and 3,195 of 5 (24,808 rows).
 
 The script writes two files:
 
 - `sensor_data_workbook_masked.csv`: the whole recording with the masked occupancy, kept for inspection.
-- `sensor_data_camera_window.csv`: only the 24,809 rows from the cut-off onward. The camera-active-period analysis uses this file, because the chronological split is computed over the whole timeline and would otherwise place all missing occupancy in the training set.
+- `sensor_data_camera_window.csv`: only the 24,808 rows from the cut-off onward. The camera-active-period analysis uses this file, because the chronological split is computed over the whole timeline and would otherwise place all missing occupancy in the training set.
 
-The full-recording analysis uses the unmasked file from step 1. Its test period (2026-05-23 03:47–18:22 UTC) lies entirely after the cut-off, so its test occupancy and decision-support results use recorded camera values only.
+The full-recording analysis uses the unmasked file from step 2. Its test period (2026-05-23 03:52–18:22 UTC) lies entirely after the cut-off, so its test occupancy and decision-support results use recorded camera values only.
 
-## Step 3 — Pipeline
+## Step 4 — Pipeline
 
 The stages in `src/` run with the settings in [`configs/`](../configs/). They validate the schema, types, ranges and timestamps, build a one-minute UTC grid (bins without telemetry stay missing), compute non-future features and the `t + 30 min` target, split chronologically 70/15/15, fit the models and apply the decision rules. Each stage reports the records it excludes and why; see `results/*/tables/sample_exclusion_summary.csv` and `preprocessing_report.csv`.
 
-Run all three steps with:
+Run all steps with:
 
 ```bash
 bash scripts/run_primary_pipeline.sh /path/to/sensor_data_export_2026-05-17_to_2026-05-23.xlsx

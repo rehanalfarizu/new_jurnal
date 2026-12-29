@@ -1,19 +1,19 @@
 metrik,nilai,satuan,keterangan
 nama_file,sensor_data_camera_window.csv,,Nama file sumber; path lokal tidak dipublikasikan
-sha256,49752325c33eea676ac13406e20a0096ab8e0b56a2017bd5b948a3b47a8ddbbd,,Checksum file sumber
-jumlah_record,24809,baris,Tidak termasuk header
+sha256,fe7c98997b43ad8897384df9acc9bc261f981df248b5a3aec677a6833e4fcb58,,Checksum file sumber
+jumlah_record,24808,baris,Tidak termasuk header
 jumlah_kolom,8,kolom,Schema CSV yang divalidasi
 waktu_awal_utc,2026-05-22T17:11:19.038202Z,UTC,Minimum timestamp setelah interpretasi UTC
 waktu_akhir_utc,2026-05-23T18:22:06.727676Z,UTC,Maksimum timestamp setelah interpretasi UTC
 durasi_observasi_detik,90647.689474,detik,Waktu akhir dikurangi waktu awal
 durasi_observasi_hari,1.04916307261574,hari,Durasi detik dibagi 86.400
 jumlah_device,1,device,DeviceID unik non-kosong
-jumlah_timestamp_valid,24809,baris,Timestamp yang dapat diparse
-jumlah_timestamp_unik,24809,timestamp,Setelah normalisasi UTC
+jumlah_timestamp_valid,24808,baris,Timestamp yang dapat diparse
+jumlah_timestamp_unik,24808,timestamp,Setelah normalisasi UTC
 interval_minimum_detik,0.094946,detik,Interval berurutan setelah pengurutan
-interval_p25_detik,3.44208175,detik,Kuantil linear
-interval_median_detik,3.4789335,detik,Kuantil linear
-interval_p75_detik,3.555623,detik,Kuantil linear
+interval_p25_detik,3.4420995,detik,Kuantil linear
+interval_median_detik,3.478934,detik,Kuantil linear
+interval_p75_detik,3.555626,detik,Kuantil linear
 interval_maksimum_detik,202.520612,detik,Interval berurutan setelah pengurutan
 ambang_gap_detik,60,detik,Dari konfigurasi Tahap 2
 jumlah_gap,2,gap,Interval yang lebih besar dari ambang

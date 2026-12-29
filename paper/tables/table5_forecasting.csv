@@ -1,9 +1,9 @@
 Analysis,Model,MAE (W),RMSE (W),R²,"ΔMAE vs persistence (W) [95% CI, 30-min blocks]"
-Full recording,Persistence,1.255,1.695,0.312,reference
-Full recording,"Ridge, power history only",2.555,2.997,-1.153,"+1.300 [0.850, 1.902]"
-Full recording,"Ridge, non-occupancy",1.955,2.399,-0.380,"+0.700 [0.338, 1.162]"
-Full recording,"Ridge, with occupancy",1.955,2.399,-0.380,"+0.700 [0.338, 1.162]"
-Camera-active period,Persistence,0.958,1.227,0.176,reference
-Camera-active period,"Ridge, power history only",1.036,1.270,0.117,"+0.078 [-0.569, 0.502]"
-Camera-active period,"Ridge, non-occupancy",1.086,1.370,-0.027,"+0.128 [-0.628, 0.649]"
-Camera-active period,"Ridge, with occupancy",1.086,1.370,-0.027,"+0.128 [-0.628, 0.649]"
+Full recording,Persistence,1.246,1.675,0.324,reference
+Full recording,"Ridge, power history only",2.548,2.986,-1.147,"+1.301 [0.853, 1.930]"
+Full recording,"Ridge, non-occupancy",1.935,2.377,-0.360,"+0.689 [0.331, 1.154]"
+Full recording,"Ridge, with occupancy",1.935,2.377,-0.360,"+0.689 [0.331, 1.154]"
+Camera-active period,Persistence,0.926,1.135,0.295,reference
+Camera-active period,"Ridge, power history only",1.077,1.329,0.033,"+0.151 [-0.516, 0.633]"
+Camera-active period,"Ridge, non-occupancy",1.131,1.415,-0.097,"+0.205 [-0.565, 0.748]"
+Camera-active period,"Ridge, with occupancy",1.131,1.415,-0.097,"+0.205 [-0.565, 0.748]"

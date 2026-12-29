@@ -1,0 +1,3 @@
+model,role,feature_count,occupancy_feature_count,selected_alpha,validation_mae_w,validation_rmse_w,validation_r2,test_mae_w,test_rmse_w,test_r2,delta_mae_w_vs_control,delta_rmse_w_vs_control,delta_r2_vs_control,mae_improvement_w_vs_control,mae_percentage_improvement
+non_occupancy_multivariate_ridge,control,20,0,10.0,1.1016472326507756,1.3920005380442602,0.6153471991236532,1.9551973536334242,2.3991186668558377,-0.3797052702522037,0.0,0.0,0.0,0.0,0.0
+occupancy_multivariate_ridge,treatment,31,11,10.0,1.1016472326507758,1.3920005380442606,0.615347199123653,1.955197353633448,2.399118666855858,-0.3797052702522272,2.375877272697835e-14,2.042810365310288e-14,-2.353672812205332e-14,-2.375877272697835e-14,-1.2151598242922353e-12

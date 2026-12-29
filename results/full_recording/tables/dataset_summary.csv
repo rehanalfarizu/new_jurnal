@@ -1,19 +1,19 @@
 metrik,nilai,satuan,keterangan
-nama_file,sensor_data_workbook.csv,,Nama file sumber; path lokal tidak dipublikasikan
-sha256,e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1,,Checksum file sumber
-jumlah_record,92160,baris,Tidak termasuk header
+nama_file,sensor_data_clean.csv,,Nama file sumber; path lokal tidak dipublikasikan
+sha256,f15b649397bd7a7387156f5f5f8b5f10307e99582d30d012a9003db9b74dd679,,Checksum file sumber
+jumlah_record,92158,baris,Tidak termasuk header
 jumlah_kolom,8,kolom,Schema CSV yang divalidasi
-waktu_awal_utc,2026-05-19T17:10:55.418478Z,UTC,Minimum timestamp setelah interpretasi UTC
+waktu_awal_utc,2026-05-19T17:40:02.580071Z,UTC,Minimum timestamp setelah interpretasi UTC
 waktu_akhir_utc,2026-05-23T18:22:06.727676Z,UTC,Maksimum timestamp setelah interpretasi UTC
-durasi_observasi_detik,349871.309198,detik,Waktu akhir dikurangi waktu awal
-durasi_observasi_hari,4.04943644905093,hari,Durasi detik dibagi 86.400
+durasi_observasi_detik,348124.147605,detik,Waktu akhir dikurangi waktu awal
+durasi_observasi_hari,4.02921467135417,hari,Durasi detik dibagi 86.400
 jumlah_device,1,device,DeviceID unik non-kosong
-jumlah_timestamp_valid,92160,baris,Timestamp yang dapat diparse
-jumlah_timestamp_unik,92160,timestamp,Setelah normalisasi UTC
+jumlah_timestamp_valid,92158,baris,Timestamp yang dapat diparse
+jumlah_timestamp_unik,92158,timestamp,Setelah normalisasi UTC
 interval_minimum_detik,0.094946,detik,Interval berurutan setelah pengurutan
-interval_p25_detik,3.4654155,detik,Kuantil linear
+interval_p25_detik,3.465417,detik,Kuantil linear
 interval_median_detik,3.525192,detik,Kuantil linear
-interval_p75_detik,3.579087,detik,Kuantil linear
-interval_maksimum_detik,1747.161593,detik,Interval berurutan setelah pengurutan
+interval_p75_detik,3.579086,detik,Kuantil linear
+interval_maksimum_detik,250.826909,detik,Interval berurutan setelah pengurutan
 ambang_gap_detik,60,detik,Dari konfigurasi Tahap 2
-jumlah_gap,8,gap,Interval yang lebih besar dari ambang
+jumlah_gap,7,gap,Interval yang lebih besar dari ambang

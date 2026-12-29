@@ -12,27 +12,27 @@ This repository contains the code, configuration and published results of an off
 | --- | --- |
 | Source | Azure export workbook `sensor_data_export_2026-05-17_to_2026-05-23.xlsx` |
 | SHA-256 (workbook) | `dd8b5028eda7bca0265da4ada881e1ed1f1ec84afb6b6f0a33cd82f9984f4d29` |
-| Records | 92,160 rows, 8 columns, one gateway (`RASPBERRY_PI_GATEWAY_001`) |
-| Period | 2026-05-19 17:10 UTC to 2026-05-23 18:22 UTC (4.05 days) |
+| Records | 92,160 rows, 8 columns, one gateway (`RASPBERRY_PI_GATEWAY_001`); 92,158 analyzed after removing 2 manual test messages |
+| Period | 2026-05-19 17:40 UTC to 2026-05-23 18:22 UTC (4.03 days) |
 | Camera | Not running before 2026-05-22 17:11:19 UTC; occupancy recorded only for the last ~25 hours |
 
-The recording was made in a private home and is not published. The editor can be given confidential access to the workbook for verification; its checksum above identifies the file. Every step from the workbook to the analyzed file is listed in [data preparation](docs/data_preparation.md): cell values are copied verbatim, and the only treatment is to mark occupancy as missing while the camera was off. No value is filled in or generated.
+The recording was made in a private home and is not published. The editor can be given confidential access to the workbook for verification; its checksum above identifies the file. Every step from the workbook to the analyzed file is listed in [data preparation](docs/data_preparation.md): cell values are copied verbatim, two manual test messages sent by the authors are removed, and occupancy is marked missing while the camera was off (camera-active analysis). No value is filled in or generated.
 
 ## Main results
 
-All results come from the original recording. Chronological split 70/15/15; held-out test set of 784 one-minute samples.
+All results come from the original recording. Chronological split 70/15/15; held-out test set of 779 one-minute samples.
 
 | 30-minute-ahead power forecast | Test MAE (W) | Test R² |
 | --- | ---: | ---: |
-| **Persistence** | **1.255** | 0.312 |
-| Ridge, non-occupancy features | 1.955 | −0.380 |
-| Ridge, with occupancy features | 1.955 | −0.380 |
-| Ridge, power history only | 2.555 | −1.153 |
+| **Persistence** | **1.246** | 0.324 |
+| Ridge, non-occupancy features | 1.935 | −0.360 |
+| Ridge, with occupancy features | 1.935 | −0.360 |
+| Ridge, power history only | 2.548 | −1.147 |
 
-- **Canonical twin state:** 92,160 of 92,160 records transformed and schema-conforming; 0 of 737,278 source values changed.
-- **Forecasting:** persistence is the strongest model. No Ridge model outperforms it.
+- **Canonical twin state:** 92,158 of 92,158 records transformed and schema-conforming; 0 of 737,263 source values changed.
+- **Forecasting:** persistence is the strongest model. No Ridge model outperforms it. Keeping the two test messages changes no conclusion ([sensitivity run](results/README.md)).
 - **Occupancy:** its forecasting contribution cannot be tested on this recording. Occupancy is constant in the training data (0 before the camera started; 3 in the camera-active period), so the occupancy model is identical to its control.
-- **Decision support:** 304 of 784 test samples received an active recommendation, all from the occupied-room environmental rule (`DS-RULE-003`), which uses recorded occupancy. No active recommendation in the full-recording test set used the forecast.
+- **Decision support:** 299 of 779 test samples received an active recommendation, all from the occupied-room environmental rule (`DS-RULE-003`), which uses recorded occupancy. No active recommendation in the full-recording test set used the forecast.
 
 Full tables, predictions and figures: [results/](results/README.md).
 

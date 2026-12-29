@@ -1,5 +1,5 @@
 metric,value,unit,description
-raw_records,24809,record,Jumlah record CSV sebelum agregasi
+raw_records,24808,record,Jumlah record CSV sebelum agregasi
 cadence_minutes,1,menit,Cadence modeling tetap
 minute_bins_total,1512,bin,Seluruh grid dari waktu awal sampai akhir
 minute_bins_with_telemetry,1509,bin,Bin dengan minimal satu raw record

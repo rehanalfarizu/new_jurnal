@@ -3,14 +3,14 @@
   "rule": "Rows recorded before the first non-zero occupancy reading are treated as camera-inactive.",
   "reason": "Camera not running; cloud ingestion stored absent camera data as 0.",
   "camera_active_from_utc": "2026-05-22T17:11:19.038202600+00:00",
-  "records_total": 92160,
-  "records_masked": 67351,
+  "records_total": 92158,
+  "records_masked": 67350,
   "masked_values_were_zero": 67349,
-  "masked_values_were_empty": 2,
+  "masked_values_were_empty": 1,
   "masked_values_nonzero": 0,
-  "window_records": 24809,
+  "window_records": 24808,
   "values_generated": 0,
-  "source_sha256": "e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1",
-  "masked_sha256": "6317514d685d84f2d50a33f2be3b598981a995ee4981c29dfa97f183f4a2354f",
-  "window_sha256": "49752325c33eea676ac13406e20a0096ab8e0b56a2017bd5b948a3b47a8ddbbd"
+  "source_sha256": "f15b649397bd7a7387156f5f5f8b5f10307e99582d30d012a9003db9b74dd679",
+  "masked_sha256": "0d7b3a9941471c92a5cb74a928849495c851deb8a677c60b0b4e94385751684b",
+  "window_sha256": "fe7c98997b43ad8897384df9acc9bc261f981df248b5a3aec677a6833e4fcb58"
 }

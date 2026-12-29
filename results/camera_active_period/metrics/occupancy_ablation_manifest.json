@@ -1,9 +1,9 @@
 {
   "stage": 4,
-  "generated_at_utc": "2026-12-29T13:50:28.156037+00:00",
+  "generated_at_utc": "2026-12-29T15:19:33.027299+00:00",
   "research_question": "Does occupancy information provide incremental predictive value for 30-minute-ahead smart-room power forecasting?",
   "input_file": "sensor_data_camera_window.csv",
-  "input_sha256": "49752325c33eea676ac13406e20a0096ab8e0b56a2017bd5b948a3b47a8ddbbd",
+  "input_sha256": "fe7c98997b43ad8897384df9acc9bc261f981df248b5a3aec677a6833e4fcb58",
   "config_sha256": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
   "features_config_sha256": "8af86a0bf1c4e7ef631281c42bb559afbde8361ed44d2499761b1a34689016ae",
   "code_sha256": {
@@ -12,7 +12,7 @@
     "src/forecasting/pipeline.py": "7ed18fc79aed8edef1c16b24d3b9952c75f18188a3b71e41bb020e24e62c4a4d",
     "src/evaluation/temporal.py": "eb8ce1faf25ba401ef9215900a3e3841d34deb71211664d1968991fd4bebe318"
   },
-  "git_commit": "9298a93c942585e7d0a22c77c4dc82150600bf97",
+  "git_commit": "97ced7ac08959e129a2c950b481223e818b304a6",
   "working_tree_dirty": true,
   "python_random_seed": 42,
   "cadence_minutes": 1,
@@ -38,7 +38,7 @@
     }
   ],
   "common_usable_samples": 1296,
-  "raw_records": 24809,
+  "raw_records": 24808,
   "minute_bins": 1512,
   "excluded_samples": 216,
   "control_audit": {
@@ -175,9 +175,9 @@
     "block_size_samples": 136,
     "iterations": 1000,
     "confidence_level": 0.95,
-    "observed_mae_improvement_w": -2.7690268378886257e-15,
-    "mae_improvement_ci_lower_w": -2.7690268378886257e-15,
-    "mae_improvement_ci_upper_w": -2.7690268378886257e-15,
+    "observed_mae_improvement_w": -2.612289469706251e-15,
+    "mae_improvement_ci_lower_w": -2.612289469706251e-15,
+    "mae_improvement_ci_upper_w": -2.612289469706251e-15,
     "supports_positive_improvement": false
   },
   "official_outputs": {

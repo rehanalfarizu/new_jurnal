@@ -19,7 +19,7 @@ Langkah ini juga dijalankan di akhir [`scripts/run_primary_pipeline.sh`](../scri
 | Naskah | File | Isi | Sumber |
 | --- | --- | --- | --- |
 | Figure 1 | `fig1_recording_overview.png` | Rekaman lengkap: daya, suhu, kelembapan, occupancy; periode kamera mati diarsir | `processed/modeling_1min.csv` (privat) |
-| Figure 2 | `fig2_workflow.png` | Alur metode, termasuk langkah persiapan data 1–2 (hitam putih) | teks di skrip |
+| Figure 2 | `fig2_workflow.png` | Alur metode, termasuk langkah persiapan data 1–3 (hitam putih) | teks di skrip |
 | Figure 3 | `fig3_observed_vs_predicted.png` | Observasi vs prediksi pada data uji: (a) rekaman penuh, (b) periode kamera aktif | `metrics/test_predictions.csv` |
 | Figure 4 | `fig4_residuals.png` | Residual per model | `metrics/test_predictions.csv` |
 | Figure 5 | `fig5_ridge_vs_persistence.png` | Selisih MAE Ridge − persistence, 95% CI, blok 30/60/120 | `metrics/bootstrap_persistence_comparison.csv` |
@@ -45,7 +45,8 @@ Langkah ini juga dijalankan di akhir [`scripts/run_primary_pipeline.sh`](../scri
 
 | Klaim di naskah | Bukti | Batas klaim |
 | --- | --- | --- |
-| Data primer adalah workbook asli yang tidak diubah | `results/full_recording/metrics/workbook_conversion_audit.json`, [`docs/data_preparation.md`](../docs/data_preparation.md) | 0 nilai diubah; occupancy hanya dikosongkan untuk analisis periode kamera aktif |
+| Data primer adalah workbook asli yang tidak diubah | `results/full_recording/metrics/workbook_conversion_audit.json`, `test_message_audit.json`, [`docs/data_preparation.md`](../docs/data_preparation.md) | 0 nilai diubah; 2 pesan uji manual dikeluarkan; occupancy hanya dikosongkan untuk analisis periode kamera aktif |
+| Kesimpulan tidak bergantung pada pesan uji | `results/sensitivity_with_test_messages/` | Uji sensitivitas, bukan hasil utama |
 | Canonical twin state konsisten | `results/full_recording/tables/canonical_state_evaluation.csv`, `metrics/canonical_state_evaluation_manifest.json` | Tidak membuktikan latensi fisik-ke-digital atau sinkronisasi kamera-sensor |
 | Persistence adalah baseline terkuat | `metrics/forecast_metrics.csv`, `metrics/bootstrap_persistence_comparison.csv` | Rekaman penuh: semua interval di atas nol. Periode kamera aktif: semua interval mencakup nol |
 | Kontribusi occupancy terhadap forecasting tidak dapat diuji | `metrics/occupancy_ablation_metrics.csv`, `tables/occupancy_level_error.csv`, Figure 6 | Occupancy konstan di data latih (0 di rekaman penuh, 3 di periode kamera aktif), sehingga treatment = control |

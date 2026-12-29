@@ -1,8 +1,8 @@
 {
   "stage": 3,
-  "generated_at_utc": "2026-12-29T13:50:22.781279+00:00",
+  "generated_at_utc": "2026-12-29T15:19:28.655063+00:00",
   "input_file": "sensor_data_camera_window.csv",
-  "input_sha256": "49752325c33eea676ac13406e20a0096ab8e0b56a2017bd5b948a3b47a8ddbbd",
+  "input_sha256": "fe7c98997b43ad8897384df9acc9bc261f981df248b5a3aec677a6833e4fcb58",
   "config_sha256": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
   "features_config_sha256": "8af86a0bf1c4e7ef631281c42bb559afbde8361ed44d2499761b1a34689016ae",
   "code_sha256": {

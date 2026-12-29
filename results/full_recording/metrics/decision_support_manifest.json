@@ -1,7 +1,7 @@
 {
   "stage": 6,
   "evaluation_name": "Decision-Support Scenario Evaluation",
-  "generated_at_utc": "2026-12-29T13:50:12.812378+00:00",
+  "generated_at_utc": "2026-12-29T15:19:17.923860+00:00",
   "source_scope": "official_stage_4_test_predictions_joined_to_stage_3_modeling_state",
   "forecast_model_retrained": false,
   "forecast_model": "occupancy_multivariate_ridge",
@@ -17,34 +17,34 @@
     "stage_5_manifest": "results/full_recording/metrics/canonical_state_evaluation_manifest.json"
   },
   "input_sha256": {
-    "predictions": "302014f1c6eb2b6340d780f20c77e96dd13a2f421911f96283b642bdd2595421",
-    "modeling_state": "c290c39eabeec00233b217d2233f41b5484f030ffc85b89001bdf15fd8f2d638",
+    "predictions": "12306f18dbf95c3e598fd06c2d3f0dccfbc46500924e790c91eda4412889b387",
+    "modeling_state": "66ff6c0ba4123d762eb5ed70da6b5e36c0e67e39e19eadeccfcb6e2c60ce5e1e",
     "experiment_config": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
     "decision_support_config": "55cf27171bffeaac7164c6d8c5e744580c1d0e39d6cdfdf55c9d08b16f970ab3",
-    "device_summary": "dfa21e4c2b4a01425410ccbd30d8811ad2efdd13bf0fa0ccc3683adfacfb0c8b",
-    "stage_4_manifest": "88a609f3cb4227ba1a3b94a617e39ac7d22b189ede445f422ad6d3946f89abfb",
-    "stage_5_manifest": "c57d4cb792910953b9399d991ce89dd755f4d040eff4eb4868e2a86765b5de4b"
+    "device_summary": "15471029e973731ddad187e3f9c7d94c0759939dfa0dd6dcca9ccbf3a6fb9416",
+    "stage_4_manifest": "57b7396df8d3cca0cc9c9a90b6de713e4215ff3d98041e4435a7094f69a75e43",
+    "stage_5_manifest": "887bb74fb9efdf21aa16e4a412a78cc4f5f8146d16e0bf67fa939f29428da879"
   },
   "output_sha256": {
-    "scenarios": "30626f68bfe992dc8051131af07de54eae9c1299941610029c2636a08fc27036",
-    "rule_summary": "d7000a07b11969374c5e2299598331d724d1ae6a3c8e0ef11879b39d4a18cb92",
-    "consistency": "49642a73e860291d3216825c93c7f366f1070b9ea1c33e90f0c2973036c61606",
+    "scenarios": "29bfbbe8224214cf7e4fc7fc069ece995b34cc95cfa35c02d523e2d0d9e72e32",
+    "rule_summary": "1c544e7cc511b92436d6bc276ffd0e8090b5a8736694c72707d8d25988ebf888",
+    "consistency": "a291de9006e29dc3147fafc69ed6195f4479989f14204b5fd1a71d55d2e9ce2d",
     "figures": {
-      "results/full_recording/figures/decision_support_rule_frequency.png": "0dcdc5f35f275d1a22657575aff1c3a118e32333d1a9e976c6b037a1225173ae",
-      "results/full_recording/figures/decision_support_occupancy_distribution.png": "07242394c6111d008333bf81c0726df947228a74733ca78b31ff5904a259eb50",
-      "results/full_recording/figures/decision_support_forecast_delta.png": "7e787949e92a9ef1bfcd686051de1843017a9b5461bde51d418601ced7bd26a7"
+      "results/full_recording/figures/decision_support_rule_frequency.png": "3ba1760e7307a2c6915730d3f3323af32271de5a8e6f17fed7b96287836ce4f9",
+      "results/full_recording/figures/decision_support_occupancy_distribution.png": "e9be6e99acde19a4df742c41b6b221c3ed30b8e5623ee596f635957ed2da42af",
+      "results/full_recording/figures/decision_support_forecast_delta.png": "7d9630c7320fc7665ccd12ac4162f0b45dc875ca5f73c6225b6b7d9bd36e3437"
     }
   },
   "code_sha256": {
     "src/decision_support/engine.py": "f3f71601575058c9f19be085eec0770f6be051f0b03252a3307df7e6e0a453a3",
     "src/decision_support/evaluation.py": "c19c15e4b841ca677fe9f1b68c47d9013e16a552f611aea568ecf38af0c7eb14"
   },
-  "git_commit": "9298a93c942585e7d0a22c77c4dc82150600bf97",
+  "git_commit": "97ced7ac08959e129a2c950b481223e818b304a6",
   "working_tree_dirty": true,
   "input_alignment": {
-    "prediction_rows": 784,
-    "state_rows": 5833,
-    "merged_rows": 784,
+    "prediction_rows": 779,
+    "state_rows": 5803,
+    "merged_rows": 779,
     "unmatched_state_rows": 0,
     "occupancy_mismatch_rows": 0,
     "prediction_duplicate_timestamps": 0,
@@ -58,10 +58,10 @@
   },
   "raw_dataset_checksum_consistent_between_stage_4_and_stage_5": true,
   "summary": {
-    "evaluated_sample_count": 784,
-    "recommendation_count": 784,
-    "active_recommendation_sample_count": 304,
-    "recommendation_coverage": 0.3877551020408163,
+    "evaluated_sample_count": 779,
+    "recommendation_count": 779,
+    "active_recommendation_sample_count": 299,
+    "recommendation_coverage": 0.38382541720154045,
     "no_action_count": 480,
     "invalid_input_count": 0,
     "multiple_recommendation_sample_count": 0,
@@ -72,18 +72,18 @@
       "DS-RULE-000": 0,
       "DS-RULE-001": 0,
       "DS-RULE-002": 0,
-      "DS-RULE-003": 304,
+      "DS-RULE-003": 299,
       "DS-RULE-004": 480
     },
-    "evaluation_start_timestamp_utc": "2026-05-23T03:47:00Z",
+    "evaluation_start_timestamp_utc": "2026-05-23T03:52:00Z",
     "evaluation_end_timestamp_utc": "2026-05-23T17:52:00Z"
   },
   "occupancy_distribution": {
     "3": {
-      "sample_count": 698,
-      "samples_with_active_recommendation": 304,
+      "sample_count": 693,
+      "samples_with_active_recommendation": 299,
       "no_action_count": 394,
-      "recommendation_count": 698
+      "recommendation_count": 693
     },
     "5": {
       "sample_count": 86,
@@ -94,10 +94,10 @@
   },
   "time_period_distribution_utc": {
     "night": {
-      "sample_count": 133,
-      "samples_with_active_recommendation": 133,
+      "sample_count": 128,
+      "samples_with_active_recommendation": 128,
       "no_action_count": 0,
-      "recommendation_count": 133
+      "recommendation_count": 128
     },
     "morning": {
       "sample_count": 360,

@@ -93,6 +93,6 @@ occupancy_ablation:
   percentage_improvement_definition: control_minus_treatment_divided_by_control
   uncertainty:
     method: moving_block_bootstrap_paired_absolute_error_difference
-    block_size_samples: 1440
+    block_size_samples: 30
     iterations: 1000
     confidence_level: 0.95

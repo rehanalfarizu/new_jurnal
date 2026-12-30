@@ -1,14 +1,14 @@
 {
   "stage": 5,
-  "generated_at_utc": "2026-12-29T15:19:35.208823+00:00",
+  "generated_at_utc": "2026-12-30T18:08:26.587315+00:00",
   "input_file": "sensor_data_camera_window.csv",
   "input_sha256": "fe7c98997b43ad8897384df9acc9bc261f981df248b5a3aec677a6833e4fcb58",
-  "config_sha256": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
+  "config_sha256": "b9640a2b56c7305a2ad4adeedf302bea894229a46d3a7a571fb74747bf1a447f",
   "code_sha256": {
     "src/twin_state/evaluation.py": "786aaf3d65d65725a166c008a6dbb5dbb3c0c6998d60790acdfd4c7a8348f0b6",
     "src/twin_state/canonical.py": "403e16a1bb4a4e51398fc6a34543700bc46969871d06ea6b70b9be142d2b8694"
   },
-  "git_commit": "97ced7ac08959e129a2c950b481223e818b304a6",
+  "git_commit": "e9198f27732ff82b3aad5fd5836ee195dd539b77",
   "working_tree_dirty": true,
   "schema_version": "1.0.0-research",
   "summary": {

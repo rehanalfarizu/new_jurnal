@@ -1,7 +1,7 @@
 # Keterbatasan penelitian
 
-- Rekaman hanya mencakup 4,05 hari (19–23 Mei 2026) dari satu rumah, satu outlet, dan satu gateway.
-- Kamera belum menyala sebelum 2026-05-22 17:11:19 UTC. Occupancy hanya tercatat sekitar 25 jam terakhir, dan cloud menyimpan data kamera yang tidak ada sebagai 0. Occupancy selama kamera mati ditandai missing (67.351 record); lihat [persiapan data](data_preparation.md).
+- Rekaman hanya mencakup 4,03 hari (19–23 Mei 2026) dari satu rumah, satu outlet, dan satu gateway.
+- Kamera belum menyala sebelum 2026-05-22 17:11:19 UTC. Occupancy hanya tercatat sekitar 25 jam terakhir, dan cloud menyimpan data kamera yang tidak ada sebagai 0. Occupancy selama kamera mati ditandai missing (67.350 record); lihat [persiapan data](data_preparation.md).
 - Karena occupancy konstan di data latih (0 pada rekaman penuh, 3 pada periode kamera aktif), kontribusi occupancy terhadap forecasting **tidak dapat diuji** pada rekaman ini. Model dengan dan tanpa occupancy menghasilkan prediksi identik; hal ini bukan bukti bahwa occupancy tidak berguna.
 - Persistence adalah model forecasting terbaik pada kedua analisis; tidak ada model Ridge yang mengunggulinya.
 - Skrip yang dulu menyiapkan CSV analisis dari workbook tidak tersedia; hasil dari CSV tersebut ditarik (lihat [withdrawn/](../withdrawn/README.md)).

@@ -16,7 +16,7 @@ This repository contains the code, configuration and published results of an off
 | Period | 2026-05-19 17:40 UTC to 2026-05-23 18:22 UTC (4.03 days) |
 | Camera | Not running before 2026-05-22 17:11:19 UTC; occupancy recorded only for the last ~25 hours |
 
-The recording was made in a private home and is not published. The editor can be given confidential access to the workbook for verification; its checksum above identifies the file. Every step from the workbook to the analyzed file is listed in [data preparation](docs/data_preparation.md): cell values are copied verbatim, two manual test messages sent by the authors are removed, and occupancy is marked missing while the camera was off (camera-active analysis). No value is filled in or generated.
+The recording was made in a private home and is not published. The editor can be given confidential access to the workbook for verification; its checksum above identifies the file. Every step from the workbook to the analyzed file is listed in [data preparation](docs/data_preparation.md): cell values are copied verbatim, two manual test messages sent by the first author are removed, and occupancy is marked missing while the camera was off (camera-active analysis). No value is filled in or generated.
 
 ## Main results
 

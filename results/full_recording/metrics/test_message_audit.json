@@ -1,7 +1,7 @@
 {
   "step": "remove_manual_test_messages",
-  "rule": "Rows the author identifies as manual test messages (sent with the supervising lecturer) are removed.",
-  "reason": "Not sensor readings: sent manually by the author and the supervising lecturer to test the system.",
+  "rule": "Rows the first author identifies as manual test messages are removed.",
+  "reason": "Not sensor readings: sent manually by the first author to test the system.",
   "corroboration": [
     "each listed timestamp occurs exactly once",
     "the listed rows are exactly the rows with power >= 100 W",

@@ -1,9 +1,9 @@
 {
   "stage": 3,
-  "generated_at_utc": "2026-12-29T15:19:03.335262+00:00",
+  "generated_at_utc": "2026-12-30T18:08:28.006715+00:00",
   "input_file": "sensor_data_clean.csv",
   "input_sha256": "f15b649397bd7a7387156f5f5f8b5f10307e99582d30d012a9003db9b74dd679",
-  "config_sha256": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
+  "config_sha256": "b9640a2b56c7305a2ad4adeedf302bea894229a46d3a7a571fb74747bf1a447f",
   "features_config_sha256": "8af86a0bf1c4e7ef631281c42bb559afbde8361ed44d2499761b1a34689016ae",
   "code_sha256": {
     "src/forecasting/pipeline.py": "7ed18fc79aed8edef1c16b24d3b9952c75f18188a3b71e41bb020e24e62c4a4d",

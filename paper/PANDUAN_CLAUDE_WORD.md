@@ -33,8 +33,8 @@ DATA PREPARATION (every step; nothing generated)
 - Step 1: workbook -> CSV, every cell's text copied verbatim (scripts/xlsx_to_csv.py).
   0 values changed, 92,160 rows in and out. CSV SHA-256
   e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1.
-- Step 2: two manual test messages removed (scripts/remove_test_messages.py). The author,
-  together with the supervising lecturer, sent them manually to test the system; they
+- Step 2: two manual test messages removed (scripts/remove_test_messages.py). The first
+  author sent them manually to test the system; they
   are not sensor readings. The system has a manual-entry endpoint (SaveSensorData) that
   writes to the same table as the sensor data. Rows:
     2026-05-19 17:10:55 UTC: 220 V, 2.2 A, 484 W, 27.5 C, 65 %, occupancy empty

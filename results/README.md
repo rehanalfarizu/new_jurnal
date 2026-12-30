@@ -41,4 +41,4 @@ On the full recording persistence is more accurate than every Ridge model for al
 
 Keeping the two test messages changes no conclusion: every MAE moves by at most 0.02 W and persistence remains the most accurate model.
 
-In every run the occupancy model equals its control to within 10⁻¹³ W because occupancy is constant in the training data, so the bootstrap interval of the MAE difference is degenerate. The configured bootstrap block (1,440 samples) is capped at the test-set length in every run.
+In every run the occupancy model equals its control to within 10⁻¹³ W because occupancy is constant in the training data, so the bootstrap interval of the MAE difference is effectively zero and carries no information about occupancy. The bootstrap uses blocks of 30 samples, and a difference below 10⁻⁹ W is treated as zero because it comes only from floating-point rounding.

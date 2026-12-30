@@ -36,7 +36,7 @@ def block_sizes_for(n_test: int) -> list[int]:
     """Block lengths (in one-minute samples) to report for a test set of n_test samples.
 
     30, 60 and 120 minutes are reported as a sensitivity analysis. Each is
-    shorter than both test sets (784 and 136 samples); the block count is
+    shorter than both test sets (779 and 136 samples); the block count is
     written next to each result so short test sets can be read with care.
     """
     blocks = [30, 60, 120]

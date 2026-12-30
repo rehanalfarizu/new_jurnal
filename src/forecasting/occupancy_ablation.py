@@ -37,6 +37,10 @@ CONTROL_MODEL = "non_occupancy_multivariate_ridge"
 TREATMENT_MODEL = "occupancy_multivariate_ridge"
 
 
+# Selisih MAE di bawah nilai ini hanya pembulatan floating-point, bukan perbedaan model.
+NUMERICAL_ZERO_W = 1e-9
+
+
 def moving_block_bootstrap_paired_improvement(
     control_absolute_error: np.ndarray,
     treatment_absolute_error: np.ndarray,
@@ -91,7 +95,7 @@ def moving_block_bootstrap_paired_improvement(
         "observed_mae_improvement_w": float(paired_improvement.mean()),
         "mae_improvement_ci_lower_w": float(lower),
         "mae_improvement_ci_upper_w": float(upper),
-        "supports_positive_improvement": bool(lower > 0),
+        "supports_positive_improvement": bool(lower > NUMERICAL_ZERO_W),
     }
 
 

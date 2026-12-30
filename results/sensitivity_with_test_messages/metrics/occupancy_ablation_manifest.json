@@ -1,18 +1,18 @@
 {
   "stage": 4,
-  "generated_at_utc": "2026-12-29T15:20:02.170471+00:00",
+  "generated_at_utc": "2026-12-30T18:08:33.940695+00:00",
   "research_question": "Does occupancy information provide incremental predictive value for 30-minute-ahead smart-room power forecasting?",
   "input_file": "sensor_data_workbook.csv",
   "input_sha256": "e497d6dd0683c66fb50bb7766533ed197e1cd5f5ce8179061257431bef0676d1",
-  "config_sha256": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
+  "config_sha256": "b9640a2b56c7305a2ad4adeedf302bea894229a46d3a7a571fb74747bf1a447f",
   "features_config_sha256": "8af86a0bf1c4e7ef631281c42bb559afbde8361ed44d2499761b1a34689016ae",
   "code_sha256": {
-    "src/forecasting/occupancy_ablation.py": "2fde3e732955fa507677445bf2d9429498084ec7e2eac189533061fb5327ee6f",
+    "src/forecasting/occupancy_ablation.py": "f9dc2ba154592bab6330950a99d29aa373921610bee6c9f3f5dbf91fbf332958",
     "src/features/time_series.py": "beb4e4b3b1741412cd9b58866857dddf63145550f9f45a81920900e65b54e9c6",
     "src/forecasting/pipeline.py": "7ed18fc79aed8edef1c16b24d3b9952c75f18188a3b71e41bb020e24e62c4a4d",
     "src/evaluation/temporal.py": "eb8ce1faf25ba401ef9215900a3e3841d34deb71211664d1968991fd4bebe318"
   },
-  "git_commit": "97ced7ac08959e129a2c950b481223e818b304a6",
+  "git_commit": "e9198f27732ff82b3aad5fd5836ee195dd539b77",
   "working_tree_dirty": true,
   "python_random_seed": 42,
   "cadence_minutes": 1,
@@ -172,12 +172,12 @@
     "method": "moving_block_bootstrap_paired_absolute_error_improvement",
     "metric": "mae_improvement_w",
     "metric_definition": "mae_control_minus_mae_treatment",
-    "block_size_samples": 784,
+    "block_size_samples": 30,
     "iterations": 1000,
     "confidence_level": 0.95,
     "observed_mae_improvement_w": -2.383580861031969e-14,
-    "mae_improvement_ci_lower_w": -2.383580861031969e-14,
-    "mae_improvement_ci_upper_w": -2.383580861031969e-14,
+    "mae_improvement_ci_lower_w": -2.998123291581114e-14,
+    "mae_improvement_ci_upper_w": -1.8542310544132435e-14,
     "supports_positive_improvement": false
   },
   "official_outputs": {

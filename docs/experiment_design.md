@@ -89,7 +89,7 @@ Control memakai 20 feature non-occupancy dari Tahap 3. Treatment memakai model f
 
 Control dan treatment memakai common timestamps, target, split, gap policy, scaler policy, candidate `alpha`, dan tuning metric yang sama. `delta_mae = MAE_treatment − MAE_control`; nilai negatif berarti treatment menurunkan error. `mae_improvement = MAE_control − MAE_treatment`; nilai positif berarti treatment menurunkan error. Percentage improvement MAE didefinisikan sebagai `(control − treatment) / control × 100%`.
 
-Ketidakpastian `mae_improvement` dihitung menggunakan moving-block bootstrap pada paired absolute-error difference `absolute_error_control − absolute_error_treatment`. Kolom interval diberi nama `mae_improvement_ci_lower_w` dan `mae_improvement_ci_upper_w`. Block berisi 1.440 sample berurutan, dengan 1.000 iterasi dan seed 42. Independent-row bootstrap tidak digunakan.
+Ketidakpastian `mae_improvement` dihitung menggunakan moving-block bootstrap pada paired absolute-error difference `absolute_error_control − absolute_error_treatment`. Kolom interval diberi nama `mae_improvement_ci_lower_w` dan `mae_improvement_ci_upper_w`. Block berisi 30 sample berurutan (30 menit), dengan 1.000 iterasi dan seed 42. Selisih di bawah 1e-9 W diperlakukan sebagai nol, karena hanya berasal dari pembulatan floating-point. Independent-row bootstrap tidak digunakan.
 
 Hasil hanya mengukur incremental predictive value. Latest available camera snapshot tidak membuktikan sinkronisasi occupancy secara presisi dan tidak mendukung klaim kausal.
 

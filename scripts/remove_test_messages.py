@@ -1,6 +1,6 @@
 """Remove the manual test messages from the converted workbook CSV.
 
-Author statement: the author, together with the supervising lecturer, sent two
+Author statement: the first author sent two
 manual test messages while testing the system. They are not sensor
 readings, so they are removed. Every other row is copied unchanged.
 
@@ -27,7 +27,7 @@ TEST_MESSAGES = {
     "2026-05-19T17:10:55.4184785Z": "manual test message (author statement)",
     "2026-05-23T15:01:30.2009625Z": "manual test message (author statement)",
 }
-RULE = "Rows the author identifies as manual test messages (sent with the supervising lecturer) are removed."
+RULE = "Rows the first author identifies as manual test messages are removed."
 POWER_CHECK_W = 100.0
 
 
@@ -55,7 +55,7 @@ def main(source: Path, clean: Path, audit: Path) -> None:
     report = {
         "step": "remove_manual_test_messages",
         "rule": RULE,
-        "reason": "Not sensor readings: sent manually by the author and the supervising lecturer "
+        "reason": "Not sensor readings: sent manually by the first author "
                   "to test the system.",
         "corroboration": [
             "each listed timestamp occurs exactly once",

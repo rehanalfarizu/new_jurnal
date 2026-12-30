@@ -32,7 +32,7 @@ The prepared CSV repeated 22 times with shifted timestamps: 2,027,520 rows over 
 | `scripts/` | Replay verification and figure scripts |
 | `configs/` | Configuration as used for the replay |
 | `evidence/` | Eight-row excerpt of the prepared CSV and its manifest |
-| `audit_round2/` | Audit of 30 November 2026 that found the 22-fold repetition |
+| `audit_round2/` | Audit of 30 November 2026 that documented the 22-fold repetition |
 | `EXPERIMENT_SUMMARY.md`, `evidence_fixes_report.md` | Summaries written for the replay |
 
 The tags [`experiment-v1.0`](https://github.com/rehanalfarizu/new_jurnal/tree/experiment-v1.0) (commit `83433e4`) and [`experiment-v1.0-evidence`](https://github.com/rehanalfarizu/new_jurnal/tree/experiment-v1.0-evidence) (commit `ca1c8b4`) freeze this replay and are withdrawn with it. `tests/test_reproduction.py` still checks that the archived metrics match the archived predictions; that is an integrity check of the archive, not evidence for any claim.
@@ -45,7 +45,8 @@ The first 92,160 rows of the replay (block 0), analyzed as the "primary four-day
 
 | Date | Event |
 | --- | --- |
+| 28 Jul 2026 | A project note records that the 2,027,520 rows are 22 repetitions of one block, with changed zero electrical values and occupancy counts |
 | Sep 2026 | Replay analysis frozen as `experiment-v1.0`; described as 2,027,520 records over 89.09 days |
 | 11 Nov 2026 | Verification evidence added as `experiment-v1.0-evidence` |
-| 30 Nov 2026 | Audit finds that the 2,027,520 rows are 22 identical blocks; block 0 analyzed as the four-day recording |
-| 29 Dec 2026 | Editor reports that 79,280 occupancy values differ from the workbook; comparison with the workbook confirms this; all results above withdrawn and the analysis repeated on the workbook |
+| 30 Nov 2026 | Repository audit documents the 22-fold repetition again; block 0 analyzed as the four-day recording |
+| 29 Dec 2026 | Editor asks for the analysis to be repeated on the workbook, because 79,280 occupancy values in the prepared CSV differ from it; all results above withdrawn and the analysis repeated on the workbook |

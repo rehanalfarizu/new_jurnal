@@ -54,7 +54,7 @@ Values the workbook already contains and that are kept as recorded:
 | --- | --- |
 | Script | [`scripts/remove_test_messages.py`](../scripts/remove_test_messages.py) |
 | Rule | Rows the author identifies as manual test messages are removed. The two rows are listed by timestamp in the script. |
-| Reason | The author, together with the supervising lecturer, sent them manually to test the system. They are not sensor readings. The system has a manual-entry endpoint (`SaveSensorData`) that writes to the same table as the sensor data. |
+| Reason | The first author sent them manually to test the system. They are not sensor readings. The system has a manual-entry endpoint (`SaveSensorData`) that writes to the same table as the sensor data. |
 | Corroboration (checked by the script, which stops if any fails) | Each listed timestamp occurs exactly once; the listed rows are exactly the rows with power ≥ 100 W (every sensor reading is below 100 W); power = voltage × current exactly in each. |
 | Records affected | 2 rows removed: 92,160 in, 92,158 out. |
 | Values generated | 0 |

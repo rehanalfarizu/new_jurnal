@@ -1,7 +1,7 @@
 {
   "stage": 6,
   "evaluation_name": "Decision-Support Scenario Evaluation",
-  "generated_at_utc": "2026-12-29T15:20:12.490228+00:00",
+  "generated_at_utc": "2026-12-30T18:08:41.275777+00:00",
   "source_scope": "official_stage_4_test_predictions_joined_to_stage_3_modeling_state",
   "forecast_model_retrained": false,
   "forecast_model": "occupancy_multivariate_ridge",
@@ -19,11 +19,11 @@
   "input_sha256": {
     "predictions": "302014f1c6eb2b6340d780f20c77e96dd13a2f421911f96283b642bdd2595421",
     "modeling_state": "c290c39eabeec00233b217d2233f41b5484f030ffc85b89001bdf15fd8f2d638",
-    "experiment_config": "6e0b000371bfe58e66d847f0b2204a13aa2610e66e6f795c8c83f65eaf4c57ca",
+    "experiment_config": "b9640a2b56c7305a2ad4adeedf302bea894229a46d3a7a571fb74747bf1a447f",
     "decision_support_config": "55cf27171bffeaac7164c6d8c5e744580c1d0e39d6cdfdf55c9d08b16f970ab3",
     "device_summary": "dfa21e4c2b4a01425410ccbd30d8811ad2efdd13bf0fa0ccc3683adfacfb0c8b",
-    "stage_4_manifest": "51c333b7a252c98971cfe67421364c189cbca6d329c574529dcf5c86d9971d42",
-    "stage_5_manifest": "51908a92a1c50de000e21d4586322f23ce1adbce1844a185a73e57de68e544b5"
+    "stage_4_manifest": "18a61619c15adbd9451af20ec1f6f36ef0833ec12ab958eb79b62bea1d8397df",
+    "stage_5_manifest": "273dee22cd83f827ac3925f8e1dbdc43e75b8133b5ad4b36d9c292642e354d7c"
   },
   "output_sha256": {
     "scenarios": "30626f68bfe992dc8051131af07de54eae9c1299941610029c2636a08fc27036",
@@ -39,7 +39,7 @@
     "src/decision_support/engine.py": "f3f71601575058c9f19be085eec0770f6be051f0b03252a3307df7e6e0a453a3",
     "src/decision_support/evaluation.py": "c19c15e4b841ca677fe9f1b68c47d9013e16a552f611aea568ecf38af0c7eb14"
   },
-  "git_commit": "97ced7ac08959e129a2c950b481223e818b304a6",
+  "git_commit": "e9198f27732ff82b3aad5fd5836ee195dd539b77",
   "working_tree_dirty": true,
   "input_alignment": {
     "prediction_rows": 784,

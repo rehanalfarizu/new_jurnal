@@ -48,7 +48,7 @@ Langkah ini juga dijalankan di akhir [`scripts/run_primary_pipeline.sh`](../scri
 | Data primer adalah workbook asli yang tidak diubah | `results/full_recording/metrics/workbook_conversion_audit.json`, `test_message_audit.json`, [`docs/data_preparation.md`](../docs/data_preparation.md) | 0 nilai diubah; 2 pesan uji manual dikeluarkan; occupancy hanya dikosongkan untuk analisis periode kamera aktif |
 | Kesimpulan tidak bergantung pada pesan uji | `results/sensitivity_with_test_messages/` | Uji sensitivitas, bukan hasil utama |
 | Canonical twin state konsisten | `results/full_recording/tables/canonical_state_evaluation.csv`, `metrics/canonical_state_evaluation_manifest.json` | Tidak membuktikan latensi fisik-ke-digital atau sinkronisasi kamera-sensor |
-| Persistence adalah baseline terkuat | `metrics/forecast_metrics.csv`, `metrics/bootstrap_persistence_comparison.csv` | Rekaman penuh: semua interval di atas nol. Periode kamera aktif: semua interval mencakup nol |
+| Persistence adalah baseline terkuat | `metrics/forecast_metrics.csv`, `metrics/bootstrap_persistence_comparison.csv` | Rekaman penuh: semua interval di atas nol. Periode kamera aktif: interval blok 30 dan 60 menit mencakup nol; blok 120 menit di atas nol, tetapi hanya dari 2 blok |
 | Kontribusi occupancy terhadap forecasting tidak dapat diuji | `metrics/occupancy_ablation_metrics.csv`, `tables/occupancy_level_error.csv`, Figure 6 | Occupancy konstan di data latih (0 di rekaman penuh, 3 di periode kamera aktif), sehingga treatment = control |
 | Occupancy dipakai dalam decision support | `tables/decision_support_rule_summary.csv`, `metrics/decision_support_manifest.json` | Belum ada umpan balik pengguna, outcome setelah rekomendasi, atau threshold kenyamanan tervalidasi |
 

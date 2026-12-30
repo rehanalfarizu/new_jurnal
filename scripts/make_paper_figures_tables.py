@@ -203,7 +203,7 @@ def figure_2() -> None:
         (52, ["Historical Smart-Room Telemetry", "source workbook export (.xlsx), 92,160 rows"], True, "white"),
         (60, ["Step 1  Verbatim CSV conversion", "cell text copied as stored; 0 values changed"], True, prep_fill),
         (60, ["Step 2  Manual test messages removed",
-              f"{audit('test_message_audit.json')['rows_removed']} rows sent by the authors; 0 generated"], True, prep_fill),
+              f"{audit('test_message_audit.json')['rows_removed']} rows sent by the first author; 0 generated"], True, prep_fill),
         (60, ["Step 3  Camera-active run only",
               f"rows from first camera reading: {audit('camera_mask_audit.json')['window_records']:,}; 0 generated"],
          True, prep_fill),
